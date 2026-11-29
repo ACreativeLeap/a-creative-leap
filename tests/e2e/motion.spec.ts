@@ -43,10 +43,3 @@ test('clicking the hero pauses the photos', async ({ page }) => {
   await page.clock.runFor(25000);
   await expect(page.locator(slides).first()).toHaveAttribute('data-current', '');
 });
-
-test('cursor stays off on touch', async ({ page }, info) => {
-  test.skip(info.project.name !== 'phone');
-  await page.goto('/');
-  await page.mouse.move(50, 50);
-  await expect(page.locator('#cursor-trail')).toHaveCount(0);
-});

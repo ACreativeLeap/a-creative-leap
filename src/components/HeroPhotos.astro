@@ -35,15 +35,24 @@ const photos = [
     image.classList.add('paint-active');
     slide.setAttribute('data-next', '');
     root.classList.remove('hero-pending');
-    const animations = strokes.map(path => path.animate(
-      [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
-      {
-        duration: 1100,
-        delay: Number(path.dataset.brush) * 300 + Number(path.dataset.lead ?? 0),
-        easing: 'cubic-bezier(.35,.55,.3,1)',
-        fill: 'both',
-      },
-    ));
+    // A real stroke: slow as the brush lands, fast through the middle, dragging to a stop.
+    // Each pass gets its own speed, and the next pass starts before the last one ends.
+    const speeds = [820, 700, 860, 740];
+    const starts = speeds.map((_, band) => band * 330 + (band % 2) * 40);
+    const animations = strokes.map(path => {
+      const band = Number(path.dataset.brush);
+      return path.animate([
+        { strokeDashoffset: 1, offset: 0, easing: 'cubic-bezier(.5,0,.9,.4)' },
+        { strokeDashoffset: .9, offset: .22, easing: 'cubic-bezier(.2,.5,.6,1)' },
+        { strokeDashoffset: .18, offset: .68, easing: 'cubic-bezier(.1,.6,.3,1)' },
+        { strokeDashoffset: 0, offset: 1 },
+      ], { duration: speeds[band], delay: starts[band] + Number(path.dataset.lead ?? 0), fill: 'both' });
+    });
+    // Fill the dry-brush gaps softly at the end so the photo doesn't pop in.
+    const fill = slide.querySelector('[data-fill]');
+    if (fill) animations.push(fill.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 450, delay: starts.at(-1)! + speeds.at(-1)! - 200, easing: 'ease-out', fill: 'both',
+    }));
     await Promise.allSettled(animations.map(animation => animation.finished));
     for (const current of slides) current.removeAttribute('data-current');
     slide.removeAttribute('data-next');
@@ -76,7 +85,7 @@ const photos = [
 
 <style>
   .hero-media, .hero-slide { position: absolute; inset: 0; }
-  .hero-media { cursor: pointer; }
+  .hero-media { cursor: pointer; z-index: 0; }
   .hero-slide { opacity: 0; }
   .hero-slide[data-current] { opacity: 1; z-index: 1; }
   .hero-slide[data-next] { opacity: 1; z-index: 2; }
