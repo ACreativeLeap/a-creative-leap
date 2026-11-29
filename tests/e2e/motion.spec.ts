@@ -21,12 +21,12 @@ test('only the hero paints', async ({ page }) => {
 });
 
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
-  test(`hero paints, holds 10s, then paints the next photo (${reducedMotion})`, async ({ page }) => {
+  test(`hero paints, holds 6s, then paints the next photo (${reducedMotion})`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
     await page.clock.install();
     await page.goto('/');
     await expect(page.locator(`${slides} .paint-image`).first()).toHaveAttribute('data-painted', '');
-    await page.clock.runFor(9000);
+    await page.clock.runFor(5000);
     await expect(page.locator(slides).nth(1)).not.toHaveAttribute('data-current', '');
     await page.clock.runFor(1500);
     await expect(page.locator(slides).nth(1)).toHaveAttribute('data-next', '');

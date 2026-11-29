@@ -20,7 +20,7 @@ const photos = [
 
 <script>
   // ponytail: one timer loop; a slide paints in over the current one, then becomes current.
-  const HOLD_MS = 10000;
+  const HOLD_MS = 6000;
   const root = document.documentElement;
   const media = document.querySelector<HTMLElement>('#hero-photos');
   const slides = Array.from(media?.querySelectorAll<HTMLElement>('.hero-slide') ?? []);
