@@ -1,0 +1,50 @@
+---
+import { site } from '../data/site';
+---
+<header class="site-header">
+  <a class="logo" href="/" aria-label="A Creative Leap, home"><img src="/logo.png" alt="" width="56" height="56" /></a>
+  <nav aria-label="Main">
+    <details class="menu">
+      <summary>Menu</summary>
+      <ul>
+        {site.nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </details>
+    <a class="btn btn-primary talk" href="/lets-talk">Let&apos;s Talk</a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    padding: 0.5rem var(--gutter);
+    background: var(--white);
+    box-shadow: 0 1px 0 rgba(46, 46, 46, 0.12);
+  }
+  .logo img { display: block; }
+  nav { display: flex; align-items: center; gap: 0.75rem; }
+  summary {
+    list-style: none; cursor: pointer; padding: 0.55rem 0.9rem;
+    font: 700 0.95rem/1.2 var(--font-body); color: var(--plum);
+    border: 2px solid var(--plum); border-radius: var(--radius-pill);
+  }
+  summary::-webkit-details-marker { display: none; }
+  ul { list-style: none; margin: 0; padding: 0.75rem var(--gutter) 1rem; }
+  .menu[open] ul {
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--white); box-shadow: 0 8px 16px rgba(46, 46, 46, 0.12);
+  }
+  ul a { display: block; padding: 0.6rem 0; color: var(--plum); font-weight: 700; text-decoration: none; }
+  .talk { padding: 0.55rem 1.1rem; font-size: 0.95rem; }
+
+  @media (min-width: 48rem) {
+    .site-header { padding-inline: 2rem; }
+    summary { display: none; }
+    .menu::details-content { content-visibility: visible; display: contents; }
+    nav { gap: 1.75rem; }
+    ul { display: flex; gap: 1.75rem; padding: 0; position: static; }
+    ul a { padding: 0.25rem 0; }
+    ul a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  }
+</style>

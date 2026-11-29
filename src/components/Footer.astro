@@ -1,0 +1,43 @@
+---
+import { site } from '../data/site';
+---
+<footer class="site-footer">
+  <div class="cols">
+    <div>
+      <img src="/logo-white-wordmark.png" alt="A Creative Leap" width="96" height="96" loading="lazy" />
+      <p>{site.tagline}</p>
+    </div>
+    <ul>
+      <li><a href="/work-with-us">Work With Us</a></li>
+      <li><a href="/shop#tees">Shop Tees</a></li>
+      <li><a href="/shop#downloads">Digital Downloads</a></li>
+      <li><a href="/lets-talk">Let&apos;s Talk</a></li>
+    </ul>
+    <ul>
+      <li><a href="/meet-jessica">Meet Jessica</a></li>
+      <li><a href="/choreography">Choreography</a></li>
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      {site.instagram && <li><a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>}
+    </ul>
+  </div>
+  <p class="legal">© 2026 A Creative Leap · {site.location}</p>
+  <div class="stripe" aria-hidden="true"><span></span><span></span></div>
+</footer>
+
+<style>
+  .site-footer { background: var(--plum); color: var(--white); padding-top: 3rem; }
+  .cols {
+    max-width: var(--max); margin-inline: auto; padding: 0 var(--gutter);
+    display: grid; gap: 2rem; grid-template-columns: 1fr;
+  }
+  @media (min-width: 48rem) { .cols { grid-template-columns: 2fr 1fr 1fr; } }
+  img { display: block; margin-bottom: 0.5rem; }
+  p { margin: 0; max-width: 30ch; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; align-content: start; }
+  a { color: var(--white); overflow-wrap: anywhere; }
+  .legal { max-width: none; text-align: center; padding: 2rem var(--gutter) 1.5rem; font-size: 0.95rem; }
+  .stripe { display: flex; height: 0.75rem; }
+  .stripe span:first-child { flex: 1; background: var(--soft-purple); }
+  .stripe span:last-child { flex: 1; background: var(--green); }
+</style>

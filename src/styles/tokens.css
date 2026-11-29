@@ -1,0 +1,21 @@
+:root {
+  --plum: #821b60;
+  --soft-purple: #674572;
+  --green: #6cb83a;
+  --light-green: #9bd46e;
+  --steel-blue: #3c557c;
+  --charcoal: #2e2e2e;
+  --warm-gray: #f5f4f0;
+  --plum-tint: #f3e6ef;
+  --white: #ffffff;
+
+  --font-title: 'Caveat Brush', 'Comic Sans MS', cursive;
+  --font-eyebrow: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Nunito Sans', system-ui, sans-serif;
+
+  --radius: 1rem;
+  --radius-pill: 999px;
+  --gutter: 1.25rem;
+  --max: 72rem;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}

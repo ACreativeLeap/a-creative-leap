@@ -1,0 +1,39 @@
+import { test, expect } from '@playwright/test';
+
+const routes = ['/', '/work-with-us', '/shop', '/lets-talk', '/meet-jessica', '/choreography'];
+
+test('every route returns 200 and has one h1', async ({ page }) => {
+  for (const route of routes) {
+    const res = await page.goto(route);
+    expect(res?.status(), route).toBe(200);
+    await expect(page.locator('h1'), route).toHaveCount(1);
+  }
+});
+
+test('nav links', async ({ page }, info) => {
+  await page.goto('/');
+  const nav = page.locator('header nav');
+  if (info.project.name === 'phone') await nav.locator('summary').click();
+  await expect(nav.getByRole('link', { name: 'We Believe' })).toHaveAttribute('href', '/#we-believe');
+  await expect(nav.getByRole('link', { name: 'Work With Us' })).toHaveAttribute('href', '/work-with-us');
+  await expect(nav.getByRole('link', { name: 'Shop' })).toHaveAttribute('href', '/shop');
+  await expect(nav.getByRole('link', { name: "Let's Talk" })).toHaveAttribute('href', '/lets-talk');
+});
+
+test("360px no overflow, Let's Talk visible", async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'phone only');
+  for (const route of [...routes, '/404']) {
+    await page.goto(route);
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width, route).toBeLessThanOrEqual(360);
+    await expect(page.locator('header').getByRole('link', { name: "Let's Talk" }), route).toBeVisible();
+  }
+});
+
+test('footer', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.locator('footer');
+  await expect(footer).toContainText('© 2026 A Creative Leap · Phoenix, Arizona');
+  await expect(footer.locator('a[href="/meet-jessica"]')).toBeVisible();
+  await expect(footer.locator('a[href="/choreography"]')).toBeVisible();
+});

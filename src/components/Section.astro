@@ -1,0 +1,37 @@
+---
+interface Props {
+  id?: string;
+  tone?: 'white' | 'tint' | 'warm' | 'plum' | 'purple';
+  torn?: 'top' | 'bottom' | 'both';
+}
+const { id, tone = 'white', torn } = Astro.props;
+const cls = ['section', `tone-${tone}`, torn && `torn-${torn}`].filter(Boolean).join(' ');
+---
+<section id={id} class={cls}>
+  <div class="inner"><slot /></div>
+</section>
+
+<style>
+  .section {
+    --tear-top: 0 1.2rem, 6% 0.4rem, 13% 1.4rem, 21% 0.2rem, 30% 1.1rem, 41% 0.3rem, 52% 1.3rem, 63% 0.4rem, 74% 1.2rem, 85% 0.2rem, 93% 1rem, 100% 0.3rem;
+    --tear-bottom: 100% calc(100% - 0.3rem), 93% calc(100% - 1rem), 85% calc(100% - 0.2rem), 74% calc(100% - 1.2rem), 63% calc(100% - 0.4rem), 52% calc(100% - 1.3rem), 41% calc(100% - 0.3rem), 30% calc(100% - 1.1rem), 21% calc(100% - 0.2rem), 13% calc(100% - 1.4rem), 6% calc(100% - 0.4rem), 0 calc(100% - 1.2rem);
+    padding: 4rem var(--gutter);
+  }
+  .inner { max-width: var(--max); margin-inline: auto; }
+  .tone-white { background: var(--white); }
+  .tone-tint { background: var(--plum-tint); }
+  .tone-warm { background: var(--warm-gray); }
+  .tone-plum { background: var(--plum); color: var(--white); }
+  .tone-purple { background: var(--soft-purple); color: var(--white); }
+  .tone-plum :global(h1), .tone-plum :global(h2), .tone-plum :global(h3),
+  .tone-purple :global(h1), .tone-purple :global(h2), .tone-purple :global(h3),
+  .tone-plum :global(.eyebrow), .tone-purple :global(.eyebrow),
+  .tone-plum :global(a:not(.btn)), .tone-purple :global(a:not(.btn)) { color: var(--white); }
+
+  /* torn-paper edges: jagged clip; extra padding keeps content clear of the tear */
+  .torn-top, .torn-both { padding-top: 6rem; }
+  .torn-bottom, .torn-both { padding-bottom: 6rem; }
+  .torn-top { clip-path: polygon(var(--tear-top), 100% 100%, 0 100%); }
+  .torn-bottom { clip-path: polygon(0 0, 100% 0, var(--tear-bottom)); }
+  .torn-both { clip-path: polygon(var(--tear-top), var(--tear-bottom)); }
+</style>
