@@ -10,7 +10,10 @@ const images = import.meta.glob<ImageMetadata>('../assets/products/*', { eager: 
 ---
 <Base title="Shop | A Creative Leap" description="Find trauma-informed tees and practical creative resources for classrooms, programs and teams.">
   <Section tone="warm">
-    <h1>Shop</h1>
+    <div class="shop-head">
+      <h1>Shop</h1>
+      <p>Trauma-informed tees and take-home tools for your team.</p>
+    </div>
   </Section>
   <Section id="tees">
     <h2>{shop.tees.headline}</h2>
@@ -31,6 +34,9 @@ const images = import.meta.glob<ImageMetadata>('../assets/products/*', { eager: 
   </Section>
 </Base>
 <style>
+  .shop-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.5rem; margin-block: -1.5rem; }
+  .shop-head h1, .shop-head p { margin: 0; }
+  .shop-head p { font-size: 1.1rem; }
   .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.15rem; margin-block: 1.5rem; }
   .products > :only-child { max-width: 26rem; }
   .license { margin: 2rem 0 0; display: flex; align-items: center; gap: .8rem; font-weight: 700; }

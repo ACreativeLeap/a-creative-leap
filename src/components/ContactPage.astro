@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Section from './Section.astro';
 import ContactForm from './ContactForm.astro';
 import { site } from '../data/site';
+import TapedPhoto from './TapedPhoto.astro';
+import jessica from '../assets/photos/Jessica Flowers Headshot.jpg';
 interface Props { state?: 'sent' | 'error' | 'license' }
 const { state } = Astro.props;
 const description = "Have a program idea, a team that needs support, or a question about the shop? Send a note. We'll get back to you within two business days.";
@@ -14,6 +16,7 @@ const description = "Have a program idea, a team that needs support, or a questi
         <h1>Let's Talk</h1>
         <p class="lede">{description}</p>
         <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+        <div class="portrait"><TapedPhoto src={jessica} alt="Jessica Flowers" tilt={-2} tape="green" /></div>
       </div>
       <ContactForm state={state} />
     </div>
@@ -22,4 +25,6 @@ const description = "Have a program idea, a team that needs support, or a questi
 <style>
   .intro { align-self: start; }
   .email { font-weight: 700; overflow-wrap: anywhere; }
+  .portrait { display: none; width: min(100%, 20rem); margin-top: 2rem; }
+  @media (min-width: 48rem) { .portrait { display: block; } }
 </style>

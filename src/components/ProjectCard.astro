@@ -49,9 +49,9 @@ const { id, org, summary, story, photo, photoAlt, crop = 'center', contain } = A
   button { font: inherit; color: var(--steel-blue); cursor: pointer; }
   .story-link { justify-self: start; border: 0; background: transparent; padding: .35rem 0; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; text-align: left; }
   .story { position: fixed; inset: 0; width: min(40rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; padding: clamp(1.2rem, 4vw, 2.2rem); color: var(--charcoal); background: var(--white); border: 1px solid #67457237; border-radius: var(--radius); box-shadow: 0 .75rem 3rem #22152540; }
-  .story::backdrop { background: #241522d0; }
+  .story::backdrop { background: #241522e6; backdrop-filter: blur(2px); }
   .story footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid #67457237; }
-  .story footer p { margin: 0; font-weight: 700; color: var(--plum); }
+  .story footer p { margin: 0; }
   .story h2 { text-wrap: balance; }
   header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
   .close { flex: 0 0 2.75rem; height: 2.75rem; border: 1px solid var(--soft-purple); background: white; border-radius: 50%; font-size: 1.7rem; line-height: 1; }

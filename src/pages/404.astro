@@ -1,25 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
-import LineArt from '../components/LineArt.astro';
+import TapedPhoto from '../components/TapedPhoto.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import paintSticks from '../assets/photos/paint sticks.jpg';
 ---
 <Base noindex title="Page not found | A Creative Leap" description="Creative, responsive approaches to support individuals and organizations.">
   <Section tone="tint">
-    <div class="lost">
-      <LineArt name="arrow" onGreen />
-      <h1>This page took a leap somewhere else</h1>
-      <p class="lede">The page may have moved. Here are a few good places to start:</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/">Go to the home page</a>
-        <a href="/work-with-us">Work With Us</a>
-        <a href="/meet-jessica">Meet Jessica</a>
-        <a href="/lets-talk">Let's Talk</a>
+    <div class="split">
+      <div class="lost">
+        <Eyebrow>Page not found (404)</Eyebrow>
+        <h1>This page took a leap somewhere else</h1>
+        <p class="lede">The page may have moved. Here are a few good places to start:</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/">Go to the home page</a>
+          <a href="/work-with-us">Work With Us</a>
+          <a href="/meet-jessica">Meet Jessica</a>
+          <a href="/lets-talk">Let's Talk</a>
+        </div>
       </div>
+      <div class="art"><TapedPhoto src={paintSticks} alt="A rainbow of freshly painted wooden sticks" tilt={-3} tape="green" /></div>
     </div>
   </Section>
 </Base>
 <style>
-  .lost { min-height: 45vh; display: grid; align-content: center; gap: .5rem; }
+  .lost h1 { max-width: 16ch; margin-block: .4rem .6rem; text-wrap: balance; }
+  .lost .lede { margin-bottom: 1.25rem; }
   .lost .actions { gap: .75rem 1.5rem; font-weight: 700; }
-  h1 { max-width: 18ch; text-wrap: balance; }
+  .art { width: min(100%, 22rem); margin-inline: auto; }
 </style>

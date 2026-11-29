@@ -56,17 +56,17 @@ const current = (href: string) => href.replace(/\/$/, '') === path ? 'page' : un
     position: absolute; top: 100%; left: 0; right: 0;
     background: var(--white); box-shadow: 0 8px 16px rgba(46, 46, 46, 0.12);
   }
-  ul a { display: block; padding: 0.6rem 0; color: var(--plum); font-weight: 700; text-decoration: none; }
+  ul a { display: block; padding: 0.85rem 0; color: var(--plum); font-weight: 700; text-decoration: none; }
   .close-label, .menu[open] .open-label { display: none; }
   .menu[open] .close-label { display: inline; }
-  .menu[open] summary { color: var(--white); background: var(--plum); }
+  .menu[open] summary { border-color: transparent; text-decoration: underline; text-underline-offset: .2em; }
   /* the shadow doubles as a scrim over the page below the open menu */
-  .menu[open] ul { border-bottom: 3px solid var(--green); box-shadow: 0 100vh 0 100vh #2415227a; }
+  .menu[open] ul { border-bottom: 3px solid var(--green); box-shadow: 0 100vh 0 100vh #241522d9; }
   ul a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: .2em; text-underline-offset: .3em; }
   /* Header contact stays visible but outlined, so each page's own green button is the one primary action. */
   .talk { color: var(--plum); background: var(--white); border-color: var(--green); }
   .talk:hover { background: var(--green); color: var(--charcoal); }
-  .talk.here { background: var(--plum-tint); border-color: var(--plum); }
+  .talk.here { background: var(--plum); border-color: var(--plum); color: var(--white); }
   .talk { display: inline-flex; align-items: center; min-height: 2.75rem; white-space: nowrap; padding: .55rem 1.1rem; font-size: .95rem; }
 
   @media (min-width: 48rem) {

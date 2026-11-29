@@ -48,7 +48,6 @@ const projectAlt: Record<string, string> = {
     <p class="lede">{consulting.trainingsIntro}</p>
     <ol class="trainings">
       {consulting.trainings.map(({ name, who, leaveWith }, i) => <li>
-        <span class="training-number" aria-hidden="true">{i + 1}</span>
         <p class="training-name"><strong>{name}</strong></p>
         <p><strong>Who it's for</strong><br />{who}</p>
         <p><strong>What you'll leave with</strong><br />{leaveWith}</p>
