@@ -4,6 +4,9 @@ import { site } from '../data/site';
 <header class="site-header">
   <a class="logo" href="/" aria-label="A Creative Leap, home"><img src="/logo.png" alt="" width="56" height="56" /></a>
   <nav aria-label="Main">
+    <ul class="links">
+      {site.nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
     <details class="menu">
       <summary>Menu</summary>
       <ul>
@@ -31,6 +34,7 @@ import { site } from '../data/site';
   }
   summary::-webkit-details-marker { display: none; }
   ul { list-style: none; margin: 0; padding: 0.75rem var(--gutter) 1rem; }
+  .links { display: none; }
   .menu[open] ul {
     position: absolute; top: 100%; left: 0; right: 0;
     background: var(--white); box-shadow: 0 8px 16px rgba(46, 46, 46, 0.12);
@@ -40,11 +44,10 @@ import { site } from '../data/site';
 
   @media (min-width: 48rem) {
     .site-header { padding-inline: 2rem; }
-    summary { display: none; }
-    .menu::details-content { content-visibility: visible; display: contents; }
+    .menu { display: none; }
     nav { gap: 1.75rem; }
-    ul { display: flex; gap: 1.75rem; padding: 0; position: static; }
-    ul a { padding: 0.25rem 0; }
-    ul a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .links { display: flex; gap: 1.75rem; padding: 0; }
+    .links a { padding: 0.25rem 0; }
+    .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
   }
 </style>
