@@ -1,0 +1,19 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "docs/**"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "docs/superpowers/specs/experience-and-design-language.html"
+        ],
+        "createdAt": "2026-11-29T19:49:29.140Z",
+        "reason": "Claude: Jessica's brand guide (docs/source/brand-guide.md) specifies pill-shaped Oswald all-caps eyebrow tags above titles as a brand element"
+      }
+    ]
+  }
+}

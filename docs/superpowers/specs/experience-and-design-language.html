@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Creative Leap: Experience and Design Language</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Nunito+Sans:wght@400;700&family=Oswald:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #821b60; --purple: #674572; --green: #6cb83a; --blue: #3c557c;
+    --ink: #2e2e2e; --warm: #f5f4f0; --tint: #f3e6ef; --white: #fff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--warm); color: var(--ink); font: 17px/1.6 "Nunito Sans", system-ui, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 48px 16px 96px; }
+  h1, h2 { font-family: "Caveat Brush", cursive; font-weight: 400; color: var(--plum); line-height: 1.1; }
+  h1 { font-size: clamp(2.6rem, 8vw, 4rem); margin: 8px 0 12px; }
+  h2 { font-size: 2.2rem; margin: 56px 0 12px; }
+  h3 { margin: 28px 0 6px; color: var(--blue); }
+  .eyebrow { font-family: Oswald, sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem;
+             background: var(--purple); color: var(--white); padding: 3px 12px; border-radius: 999px; display: inline-block; }
+  .lede { font-size: 1.15rem; max-width: 62ch; }
+  .tag { font: 500 .72rem Oswald, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; color: #fff; vertical-align: middle; white-space: nowrap; }
+  .said { background: var(--blue); } .prop { background: var(--green); color: #1d3a0b; } .todo { background: #6b6b6b; } .src { background: var(--plum); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+  .sw { border-radius: 12px; padding: 18px 14px 12px; min-height: 120px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; }
+  .sw code { font-size: .85rem; opacity: .9; } .sw small { opacity: .9; }
+  .card { background: var(--white); border-radius: 14px; padding: 20px 22px; margin: 14px 0; border: 1px solid #e6dce3; }
+  .card.green { background: #f1f7ec; border-color: #cfe5bf; } .card.blue { background: #eef1f6; border-color: #cbd4e2; } .card.warn { background: #fff8ea; border-color: #f0d9a8; }
+  .card > :first-child { margin-top: 0; } .card > :last-child { margin-bottom: 0; }
+  .specimen .t { font-family: "Caveat Brush", cursive; font-size: 2.6rem; color: var(--plum); line-height: 1.1; }
+  .specimen .e { font-family: Oswald, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--blue); }
+  .paint { height: 190px; border-radius: 14px; background: var(--white); position: relative; overflow: hidden; }
+  .paint .art { position: absolute; inset: 0; background:
+      radial-gradient(circle at 25% 40%, var(--plum) 0 22%, transparent 23%),
+      radial-gradient(circle at 50% 60%, var(--green) 0 20%, transparent 21%),
+      radial-gradient(circle at 72% 38%, var(--blue) 0 22%, transparent 23%),
+      radial-gradient(circle at 85% 65%, var(--purple) 0 14%, transparent 15%);
+      filter: blur(1px);
+      -webkit-mask: linear-gradient(100deg, #000 40%, transparent 60%) 120% 0 / 250% 100% no-repeat;
+              mask: linear-gradient(100deg, #000 40%, transparent 60%) 120% 0 / 250% 100% no-repeat;
+      animation: paint 4.5s ease-in-out infinite alternate; }
+  @keyframes paint { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .paint .art { animation: none; -webkit-mask: none; mask: none; } }
+  .note { font-size: .9rem; opacity: .85; }
+  ul { padding-left: 1.2em; } li { margin: 4px 0; }
+  table { border-collapse: collapse; width: 100%; background: var(--white); border-radius: 12px; overflow: hidden; font-size: .95rem; }
+  td, th { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--tint); vertical-align: top; }
+  th { background: var(--tint); font-family: Oswald, sans-serif; text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; }
+  .scroll { overflow-x: auto; }
+  a { color: var(--blue); }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+  nav.toc a { text-decoration: none; background: var(--white); border-radius: 999px; padding: 4px 14px; font-size: .9rem; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+  .gallery figure { margin: 0; background: var(--white); border-radius: 12px; padding: 10px; text-align: center; }
+  .gallery img { width: 100%; height: 150px; object-fit: contain; }
+  .gallery figcaption { font-size: .85rem; opacity: .8; }
+</style>
+</head>
+<body>
+<main>
+  <span class="eyebrow">Living document</span>
+  <h1>Experience and design language</h1>
+  <p class="note"><b>Written design doc:</b> <code>2026-11-29-a-creative-leap-website-design.md</code> (the buildable version of this page).</p>
+  <p class="lede">What it should feel like to visit the A Creative Leap site, and the details that make it ours. Companion to the design doc; the build spec will be written from both.</p>
+  <p class="note">
+    <span class="tag src">Source</span> comes from Jessica's outline, our <b>source of truth</b> for structure and copy (<code>docs/source/website-outline-and-copy.md</code>).
+    <span class="tag said">Said</span> came from Lucas or Jessica in conversation.
+    <span class="tag prop">Proposal</span> is Claude's idea, not accepted yet.
+    <span class="tag todo">Open</span> needs an answer.
+  </p>
+  <nav class="toc">
+    <a href="#flags">Decisions</a><a href="#purpose">Purpose</a><a href="#sitemap">Site map</a><a href="#voice">Voice</a><a href="#brand">Brand</a><a href="#samples">Samples</a>
+    <a href="#motion">Motion</a><a href="#home">Home page</a><a href="#pages">Other pages</a><a href="#refs">References</a><a href="#gather">Jessica owes</a>
+  </nav>
+
+  <h2 id="flags">Decided, and still open</h2>
+  <div class="card blue">
+    <p><span class="tag said">Said</span> <b>Rooted &amp; Reaching:</b> stays as the name of the training for now. The rest of the website does not reflect that naming (no section, color-coding or visual theme built on it).</p>
+    <p><span class="tag said">Said</span> <b>Accessible buttons:</b> dark charcoal text on Fresh Green buttons, not white (white on <code>#6cb83a</code> is only about 2.5 to 1; text needs 4.5 to 1).</p>
+    <p><span class="tag said">Said</span> <b>Beliefs section name:</b> "We Believe" (not "Why We Leap"). The nav item follows.</p>
+    <p><span class="tag said">Said</span> <b>Hero headline</b> (Jessica, Nov 29 email): "What if we embraced our creativity? <i>to create healthier, happier people and places!</i>" Subhead: "Creative Leap offers creative, responsive approaches to support individuals and organizations."</p>
+    <p><span class="tag said">Said</span> <b>Core beliefs</b> (Jessica, Nov 29 email; replaces the outline's list): five qualities of the process and the product: <b>Trauma Informed, Collaborative, Inclusive, Strengths Based, Fun</b>. "Inclusive" is new; "Everyone is creative" and "Different voices make better work" are dropped.</p>
+    <p><span class="tag said">Said</span> <b>Collaborator logos</b>, Disney included, are fine to use. Not a concern.</p>
+    <p><span class="tag said">Said</span> <b>Organization licensing</b> (for the Facilitator Kit and other downloads): no checkout on the site. Link to the existing Let's Talk contact form, with clear wording that organizations contact Jessica about an organization license. <span class="tag prop">Proposal</span> A line on the Digital Downloads section, "Using this across a team or organization? Contact Jessica about an organization license," linking to Let's Talk with the message box pre-filled ("I'm interested in an organization license for…").</p>
+    <p><span class="tag said">Said</span> <b>Sample-work claims confirmed:</b> the AZ ACEs opening sentence and the AZCASE "first in the country" accreditation are both accurate as written.</p>
+    <p><span class="tag said">Said</span> <b>Jessica, Nov 29 (second reply):</b></p>
+    <ul>
+      <li><b>No booking link.</b> Drop "Book a free 30-minute call"; the contact form is the only way to reach her.</li>
+      <li><b>No email list for now.</b> Drop the newsletter signup and the free signup download.</li>
+      <li><b>Product images</b> are pulled from her Etsy and Printify stores.</li>
+      <li><b>White logo:</b> she asked us to make one. Done; see Brand.</li>
+      <li><b>Photo consent</b> for the children and students photos: yes.</li>
+    </ul>
+    <p><span class="tag said">Said</span> <b>Stores:</b> Printify is the T-shirts; Etsy is the PDF downloads.</p>
+  </div>
+
+  <h2 id="purpose">Purpose and audience</h2>
+  <div class="card blue">
+    <p><span class="tag said">Said</span> This site <b>replaces</b> Jessica's current site, <a href="https://www.acreativeleap.com/">acreativeleap.com</a>.</p>
+    <p><span class="tag said">Said</span> The main visitor is a <b>nonprofit executive</b> interested in working with Jessica.</p>
+    <p><span class="tag src">Source</span> Based in Phoenix. A creative, trauma-informed consulting and training business for nonprofits and human-serving organizations. <b>Mobile first</b>: most visitors arrive by phone from a business card, social post or email.</p>
+    <p><span class="tag said">Said</span> Jessica wrote all the copy (<span class="tag src">Source</span> outline). Her Nov 29 email filled most gaps (<code>docs/source/content-from-jessica-2026-11-29.md</code>). Anything still missing gets a labeled placeholder in the build.</p>
+  </div>
+
+  <h2 id="tech">Build and hosting</h2>
+  <div class="card">
+    <p><span class="tag said">Said</span> Deployed through <b>Vercel</b> to Jessica's domain, on <b>Jessica's Vercel account</b>. The tech stack is Claude's choice.</p>
+    <p><span class="tag said">Said</span> Stay on Vercel's <b>free (Hobby) plan</b>; it's a personal site. Everything chosen here (a static Astro site, one small function, Resend's free tier) fits within it.</p>
+    <p><span class="tag prop">Proposal</span> <b>Astro</b>, as a static site. Seven pages share one nav and footer, which Astro handles without shipping a JavaScript framework to visitors. Pages load as plain, fast HTML on phones, and only the effects (paint-on, rings, cursor) load their own small scripts. Vercel deploys Astro with no setup.</p>
+    <p class="note">Passed over: plain HTML files, which would mean copying the nav and footer onto every page by hand; and Next.js, which would make visitors download a framework the site doesn't need.</p>
+    <p><span class="tag said">Said</span> The contact form asks for <b>name, email and message</b>, and emails each submission automatically to Jessica's address at <b>acreativeleap.com</b>. How is Claude's call. Lucas provides Jessica's Vercel account once the site is built and approved; deployment happens then.</p>
+    <p><span class="tag prop">Proposal</span> A small <b>Vercel function</b> receives the form and sends the email through <b>Resend</b> (free up to 3,000 emails a month). Everything stays on Jessica's Vercel and domain, with no third-party form branding. The email's reply-to is the visitor, so Jessica just hits Reply. A hidden spam trap field filters bots, and the visitor sees a friendly confirmation without leaving the page.</p>
+    <p class="note">Setup at deploy time: one Resend API key, and a few DNS records on acreativeleap.com so mail sends from the domain. Passed over: Formspree, which needs no code but caps the free plan at 50 messages a month and adds its own branding.</p>
+  </div>
+
+  <h2 id="sitemap">Site map and navigation</h2>
+  <p><span class="tag src">Source</span> One strong home page, one consulting page, a few supporting pages. Any offering is one click away.</p>
+  <div class="card">
+    <p><b>Top nav:</b> We Believe &middot; Work With Us &middot; Shop &middot; Let's Talk (button, always visible)</p>
+    <p class="note"><span class="tag said">Said</span> minimal navigation is what we liked about Ebb, and this matches. "We Believe" scrolls to the beliefs section on the home page.</p>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Page</th><th>Does</th><th>Links out to</th></tr>
+    <tr><td>Home</td><td>Who we are, what we believe, three ways to work together</td><td>Every other page</td></tr>
+    <tr><td>Work With Us</td><td>Services, trainings, sample work, collaborators, testimonials</td><td>Let's Talk</td></tr>
+    <tr><td>Shop: Trauma-Informed Tees</td><td>Short intro, 3&ndash;4 featured designs</td><td>Printify (new tab)</td></tr>
+    <tr><td>Shop: Digital Downloads</td><td>Short intro, 3&ndash;4 featured downloads (PDFs)</td><td>Etsy (new tab)</td></tr>
+    <tr><td>Let's Talk</td><td>Contact form and email (no booking link)</td><td>&mdash;</td></tr>
+    <tr><td>Meet Jessica (footer)</td><td>Bio and resume</td><td>Resume PDF, Choreography</td></tr>
+    <tr><td>Choreography (footer)</td><td>Short dance bio, reel, photos</td><td>Meet Jessica</td></tr>
+  </table></div>
+  <p class="note">Seven pages. Her outline suggests five to seven is easiest to keep current.</p>
+
+  <h2 id="voice">Voice</h2>
+  <div class="card blue">
+    <p><span class="tag src">Source</span> A warm, capable colleague: friendly, a little playful, never salesy.</p>
+    <ul>
+      <li>Plain, direct sentences. Say what you do and who it helps.</li>
+      <li>Warm and honest over hyped. Few exclamation points.</li>
+      <li>Practical words for regulation ("settle," "reset," "focus") over vague or heavily somatic language.</li>
+      <li>"We" for A Creative Leap. "I" only on Meet Jessica.</li>
+      <li>Light wordplay on leap, roots, create: one per section at most.</li>
+    </ul>
+    <p class="note"><span class="tag said">Said</span> Jessica liked Mindflower's "playful professionalism." This is the same target.</p>
+  </div>
+
+  <h2 id="brand">Brand and visual direction</h2>
+  <div class="swatches">
+    <div class="sw" style="background:var(--plum)"><b>Deep Plum</b><code>#821b60</code><small>Headings, nav, footer</small></div>
+    <div class="sw" style="background:var(--purple)"><b>Soft Purple</b><code>#674572</code><small>Section backgrounds, cards, quotes</small></div>
+    <div class="sw" style="background:var(--green);color:#0f2005"><b>Fresh Green</b><code>#6cb83a</code><small>Buttons, calls to action (dark text on it)</small></div>
+    <div class="sw" style="background:var(--blue)"><b>Steel Blue</b><code>#3c557c</code><small>Links, icons, secondary buttons</small></div>
+    <div class="sw" style="background:var(--white);color:var(--ink);border:1px solid #ddd"><b>White</b><code>#ffffff</code><small>Lots of it</small></div>
+  </div>
+  <div class="card specimen">
+    <div class="e">Oswald, small all-caps label</div>
+    <div class="t">Caveat Brush for the big warm moments</div>
+    <p>Nunito Sans carries the body text: readable, friendly, never clinical.</p>
+  </div>
+  <ul>
+    <li><span class="tag src">Source</span> Lots of white space so color feels fresh, not heavy. Rounded cards and buttons.</li>
+    <li><span class="tag src">Source</span> <b>Hand-drawn touches</b>: doodle arrows, a leaping figure, sketchy underlines. Creative, with a clean, professional layout.</li>
+    <li><span class="tag src">Source</span> Real photos of workshops and making, with consent, over stock images.</li>
+    <li><span class="tag src">Source</span> Logo: the painted dancer plus the "A Creative LEAP" wordmark. Our placeholder repo icon is rose-red and off-brand; replace it.</li>
+    <li><span class="tag prop">Proposal</span> <b>Logos for dark backgrounds</b> (Jessica asked us to make them; in <code>docs/source/assets/logo/</code>):
+      <b>color figure + white wordmark</b> for plum and soft-purple blocks, because it keeps the painted dancer, the heart of the logo;
+      and <b>all-white</b> for small or busy spots (footer, over photos), where the dancer becomes a silhouette. Both are made from her 500&times;500 PNG. They work at nav and footer sizes, but a larger original or a vector redraw would be needed for big hero use.</li>
+  </ul>
+  <p class="note">Brand guide fonts and colors: <code>docs/source/brand-guide.md</code>. The guide was written for slide decks, so we adapt it for the web.</p>
+
+  <h2 id="samples">Jessica's design samples</h2>
+  <div class="card blue">
+    <p><span class="tag said">Said</span> Jessica, on her samples: "We want the website to be <b>similar to this but more bold and active</b>."</p>
+    <p class="note">Files: <code>docs/source/design-samples/</code>. Her Master Template (an 8-page product template), a notebook kit of paper and tape textures, and images extracted from the template. Plus the clean <b>Creative Arts Facilitator Kit</b> (11 pages), the clearest example of her finished design language.</p>
+  </div>
+  <div class="gallery">
+    <figure><img src="../../source/design-samples/Brand%20Elements/extracted-images/p1-X4.png" alt="Three concentric quarter-rings in plum, green and light green"><figcaption>Corner rings</figcaption></figure>
+    <figure><img src="../../source/design-samples/Brand%20Elements/extracted-images/p8-X4.png" alt="A Creative Leap logo: painted dancer and wordmark"><figcaption>Logo (wordmark is Soft Purple)</figcaption></figure>
+    <figure><img src="../../source/design-samples/Brand%20Elements%20Notebook/2.png" alt="Washi tape strips in cream, plum, green, steel blue and soft purple"><figcaption>Washi tape</figcaption></figure>
+    <figure><img src="../../source/design-samples/Brand%20Elements%20Notebook/1.png" alt="Torn cream paper, one piece with a paper clip"><figcaption>Torn paper</figcaption></figure>
+  </div>
+
+  <h3>The visual language in her samples <span class="tag src">Source</span></h3>
+  <ul>
+    <li><b>Corner rings:</b> three concentric quarter-circles (plum <code>#821b60</code>, green <code>#6cb83a</code>, light green <code>#9bd46e</code>) tucked into a page corner. Her signature motif.</li>
+    <li><b>Type system, exactly as the brand guide says:</b> Caveat Brush titles in plum, Oswald all-caps eyebrows in steel blue ("PRODUCT TYPE &middot; DETAIL"), Nunito body text.</li>
+    <li><b>Single-line drawings</b> in white on a solid green circle (a brain drawn as one looping line).</li>
+    <li><b>Full-bleed plum section dividers</b> with the rings in a lighter tint and a white Caveat Brush title.</li>
+    <li><b>Rounded, softly textured cards</b>: plum tint for notes, sage green for sidebars, thin warm-gray outlines for 2&times;2 grids with big plum numerals.</li>
+    <li><b>Callouts</b> with a green left bar on a pale green-gray, and a "Try asking" box with a darker green icon band (<code>#5e8c32</code>).</li>
+    <li><b>Numbered steps</b> in plum circles, with Oswald step names and steel blue timings.</li>
+    <li><b>Two-tone footer stripe</b> (soft purple then green) and a small Oswald footer line.</li>
+    <li><b>Collage materials:</b> torn cream paper, a paper clip, washi tape in each brand color, dashed plum cut-out frames, and a faint paper grain behind everything.</li>
+    <li>The logo's "A Creative LEAP" wordmark is <b>Soft Purple <code>#674572</code></b>, not plum as the brand guide describes.
+      <br><span class="tag said">Said</span> Claude's call. <b>Resolution:</b> the logo stays exactly as Jessica made it (Soft Purple wordmark); we never recolor her artwork. Plum stays the color for headings, nav and footer, as her outline says. Soft Purple beside plum reads as one family, and placing the logo on white or warm gray, never on a plum block, keeps it from clashing. On dark plum or soft purple backgrounds, use the white-wordmark versions we made at her request (see the logo note above).</li>
+  </ul>
+
+  <h3>Making it "more bold and active" for the web <span class="tag prop">Proposal</span></h3>
+  <ul>
+    <li><b>The rings move.</b> They draw themselves in at load beside the painted logo, and new sets draw in at section corners as you scroll. Bigger than in print, sometimes bleeding off the edge.</li>
+    <li><b>Workshop photos are "taped" onto the page</b> with a washi strip in a brand color, slightly rotated, sprinkled through sections (the Alphachimp lesson). They settle into place as they arrive.</li>
+    <li><b>Single-line drawings draw themselves</b> on scroll (the brain, a leaping figure, arrows), which pairs with the paint-on idea and the outline's hand-drawn touches.</li>
+    <li><b>Torn-paper edges</b> between some sections, and full-bleed plum or soft purple bands like her section dividers.</li>
+    <li><b>Bolder scale:</b> larger Caveat Brush headlines, more saturated color blocks than the print template's white pages.</li>
+    <li>Her callouts, numbered steps and 2&times;2 card grids carry straight over to the consulting page (services, trainings, how a project runs).</li>
+    <li>Paper grain stays very faint, so text contrast and page weight hold up on phones.</li>
+  </ul>
+
+  <h2 id="motion">Motion and interaction</h2>
+  <p>The structure is ordinary and calm. The surprise lives in how things appear and respond.</p>
+
+  <h3>Painted on at load <span class="tag said">Said</span></h3>
+  <p>The logo, and possibly the hero, look oil-painted onto the screen as the site loads.</p>
+  <div class="paint" role="img" aria-label="Rough illustration of a paint reveal"><div class="art"></div></div>
+  <p class="note">A rough stand-in (a slow wipe with a soft edge), looping here so you can watch it. The real one plays once.</p>
+
+  <h3>Painted as you scroll <span class="tag said">Said</span></h3>
+  <p>The page keeps painting in as you move down it. Jessica liked that things animate in as you scroll on Alphachimp. <span class="tag prop">Proposal</span> The paint applies to images and the hand-drawn accents; the text itself is always readable.</p>
+
+  <h3>Cursor effect <span class="tag said">Said</span></h3>
+  <p>A slight animation on the cursor that feels dynamic as you use the site, but <b>subtle and not intrusive</b>.</p>
+  <p><span class="tag prop">Proposal</span> A soft, fading brush-like trail, plus a gentle change when hovering links and buttons. Off on touch screens, and off for "reduce motion". It never blocks clicking or scrolling.</p>
+
+  <h3>Guardrails <span class="tag prop">Proposal</span></h3>
+  <ul>
+    <li>Plain labels, one clear next step per screen, contact always visible.</li>
+    <li>At most one animated effect per screen.</li>
+    <li>Motion decorates only. Nothing important hides behind it, and no special gestures are needed.</li>
+    <li>"Reduce motion" shows the finished page. Test color contrast, alt text on every image, captions on the choreography reel (the outline asks for this too).</li>
+    <li>The paint effect must stay light enough to load fast on a phone.</li>
+  </ul>
+
+  <h2 id="home">Home page</h2>
+  <p><span class="tag src">Source</span> Six sections top to bottom (plus a podcast strip). The right column is what the page does visually and in motion: <span class="tag prop">Proposal</span>.</p>
+  <div class="scroll"><table>
+    <tr><th>Section</th><th>Content from the outline</th><th>Design and motion</th></tr>
+    <tr><td>1. Hero</td><td>Headline "What if we embraced our creativity? <i>to create healthier, happier people and places!</i>" Subhead on creative, responsive approaches. Buttons: <b>Work With Us</b> (green), <b>Visit the Shop</b> (blue outline).</td><td>Logo and hero paint on at load. Roomy white space, one headline, two buttons. The scroll cue sits at the bottom.</td></tr>
+    <tr><td>2. We Believe</td><td>Intro: creativity isn't a bonus. Lead-in: "When you work with Creative Leap you can be sure the process and the product will be:" Five beliefs with one-line definitions: Trauma Informed, Collaborative, Inclusive, Strengths Based, Fun.</td><td>Beliefs as a small set of rounded cards with hand-drawn icons that paint in on scroll. Short text; her long definitions sit behind a "more" or on a deeper page, so the home stays light.</td></tr>
+    <tr><td>3. Three ways to work with us</td><td>Cards: <b>Collaborative Consulting</b> (See our work), <b>Trauma-Informed Tees</b> (Shop tees), <b>Digital Downloads</b> (Browse downloads).</td><td>Three cards side by side on desktop, stacked on phones. Each is color-coded and has one button.</td></tr>
+    <tr><td>4. Trusted by</td><td>Strip: Disney, Paws for Youth, ICAN, Desert Foothills Library, AZ ACEs Consortium, AZ Center for Afterschool Excellence. One testimonial once collected.</td><td>A calm strip of collaborator logos (cleared to use). This is also where her credentials can sit.</td></tr>
+    <tr><td>4b. As Heard On</td><td>Podcast cards: cover art, show and episode, one line or quote, a Listen button (new tab). Jessica recommends <b>swipeable cards with arrows</b>, one at a time on phones, three across on desktop. <b>One episode so far:</b> The Unvarnished Edit, S2 E16 (YouTube link and cover art in hand).</td><td>With one episode, show a single featured card (cover art, her summary trimmed to one line, Listen). The swipeable layout switches on once there are more.</td></tr>
+    <tr><td>5. Creative invitation</td><td>"What can you create today?" Four prompts, then a share invitation with <b>#WhatWillYouCreate</b> and <b>@acreativeleap</b>. Sharing is optional; ask permission before reposting; no children's faces or names.</td><td>The most playful block. A natural home for a hand-drawn doodle moment and a monthly rotating prompt. A Community Creations gallery is optional later.</td></tr>
+    <tr><td>6. Closing call to action</td><td>"Ready to leap?" with a short line and a <b>Let's Talk</b> button.</td><td>Full-width soft purple band, the one big green button.</td></tr>
+  </table></div>
+  <p class="note"><span class="tag prop">Proposal</span> Credentials appear on the home page as one Oswald line just under the hero (certifications plus 20+ years with nonprofits), as well as in full on Meet Jessica.</p>
+
+  <h2 id="pages">Other pages</h2>
+
+  <h3>Work With Us (consulting) <span class="tag src">Source</span></h3>
+  <p>The page that does the selling: lead with services, prove with real work, make the next step easy. Renamed from "Supportive Services" to <b>Collaborative Consulting</b>.</p>
+  <ul>
+    <li><b>Intro:</b> <span class="tag src">Source</span> "Every project starts with listening. We learn what's already working, bring the right people to the table, and build solutions together."</li>
+    <li><b>Services:</b> Program Development, Curriculum Design, Data &amp; Evaluation Systems, Creative Facilitation, Trauma-Informed Training.</li>
+    <li><b>Trainings:</b> a short intro, an examples table (Rooted &amp; Reaching as a training name only, Beyond the Behavior, Trauma-Informed Basics), formats, and "we also build custom trainings."</li>
+    <li><b>Sample work:</b> <span class="tag src">Source</span> four projects written: <b>Paws for Youth</b> (3-year program refinement: needs assessment, curriculum, theory of change, evaluation), <b>Desert Foothills Library</b> (data analysis), <b>AZCASE</b> (Pathway to Accreditation, now 100+ sites; AZ School-Age Credential), <b>AZ ACEs Consortium</b> (Resilience Empowerment Project, 1,000+ students, 25+ facilitators). Each has a photo except the library. <span class="tag prop">Proposal</span> The card shows who plus one line, and the full story opens on tap, so the page stays light.</li>
+    <li><b>Formats:</b> <span class="tag src">Source</span> in person or live virtual. Example trainings: Rooted &amp; Reaching, Beyond the Behavior, and <b>Trauma-Informed Basics</b> (for staff, volunteers and boards new to trauma-informed care; participants leave with a shared foundation in trauma and ACEs, how they shape behavior, and simple everyday ways to build safety, trust and connection).</li>
+    <li><b>Collaborators</b> and <b>testimonials</b> (three to five short quotes with name, title and organization).</li>
+  </ul>
+
+  <h3>Shop <span class="tag src">Source</span></h3>
+  <ul>
+    <li><b>Trauma-Informed Tees: "Wear the Message."</b> Short copy, 3&ndash;4 featured designs with a line each, button to the Printify store (new tab). <span class="tag said">Said</span> Product images are pulled from Printify.</li>
+    <li><b>Digital Downloads: "Take-Home Tools"</b> (headline option). 3&ndash;4 featured downloads with preview, who it's for and how to use it. Button to the Etsy store (new tab). <span class="tag said">Said</span> Product images are pulled from Etsy.</li>
+    <li>Each gets a small landing section on our site before sending visitors out, so they stay longer and read the "why."</li>
+  </ul>
+
+  <h3>Meet Jessica and Choreography <span class="tag src">Source</span></h3>
+  <ul>
+    <li><b>Meet Jessica</b> (first person): headshot in hand, bio, highlights (certifications, years, key roles), Download resume (PDF, received), "I also dance" link, Podcasts &amp; Press list.</li>
+    <li><b>Choreography:</b> <span class="tag src">Source</span> bio written (30 years, 150+ productions, 2024 AZ All-State Show Choir, BA Theater ASU). Reel and photos coming soon (placeholders). Her painting "color of dance" (the source of the logo figure) can carry the page until photos arrive.</li>
+    <li>Both live in the footer and link to each other.</li>
+  </ul>
+
+  <h3>Let's Talk and footer <span class="tag src">Source</span></h3>
+  <ul>
+    <li>Contact in three places: the always-visible nav button, a closing call to action on main pages, and the footer.</li>
+    <li><b>Form:</b> Name, Email, Message <span class="tag said">Said</span> (simplified from the outline's five fields, which also had Organization and an "I'm interested in" dropdown). It sends to <b>jessica@acreativeleap.com</b>. Beside it: her email address. No booking link. Promise: a reply within two business days.</li>
+    <li><b>Footer:</b> logo + one-line tagline; Work With Us, Shop Tees, Digital Downloads, Let's Talk; Meet Jessica, Choreography, email, social icons. Bottom line: &copy; 2026 A Creative Leap &middot; Phoenix, Arizona. (No newsletter signup: no email list for now.)</li>
+  </ul>
+
+  <h2 id="refs">Reference sites</h2>
+  <p>Five links from Jessica's email. I looked at each homepage's first screen only, so scroll behavior here is from your description, not my observation.</p>
+
+  <div class="card">
+    <h3><a href="https://www.mindflowerstudio.com/">Mindflower Studio</a></h3>
+    <p><span class="tag said">Said</span> Don't copy anything directly. Jessica likes the overall feel: <b>playful professionalism</b>. A tone target, not a layout.</p>
+  </div>
+  <div class="card">
+    <h3><a href="https://www.alphachimp.com/facilitation">Alphachimp</a></h3>
+    <p><span class="tag said">Said</span> Likes: workshop <b>photos sprinkled throughout</b> (not one collage); things <b>animating in as you scroll</b>; <b>clear sections</b>. Doesn't like: <b>too much text</b>.</p>
+  </div>
+  <div class="card blue">
+    <h3><a href="https://ebbscandinavia.com/">Ebb Scandinavia</a></h3>
+    <p><span class="tag said">Said</span> Likes: <b>minimal navigation</b>, and the <b>balance</b> of clarity, clean design and information, which many sites miss by having too much text, too little, or being confusing.</p>
+  </div>
+  <div class="card green">
+    <h3><a href="https://ladder.io/">Ladder</a></h3>
+    <p><span class="tag said">Said</span> Likes: a <b>very clear direction</b> and the <b>colors</b>. Doesn't like: <b>boring and flat</b>. <span class="tag prop">Proposal</span> Keep the clarity; the painted texture and motion answer "flat."</p>
+  </div>
+  <div class="card">
+    <h3><a href="https://strangepixels.co/en">Strange Pixels</a></h3>
+    <p><span class="tag said">Said</span> Likes: <b>good design language overall</b>, balance like Ebb's, <b>clear structure</b>.</p>
+  </div>
+  <p><span class="tag prop">Proposal</span> The pattern: <b>balance is the headline</b>. Short text per screen, minimal nav, photos sprinkled in, sections that animate in, and clear without being flat.</p>
+
+  <h2 id="gather">Deliverables Jessica still owes us</h2>
+  <p>This section always stays at the bottom of the doc. Update it every time something arrives: tick it off and move it to "Received". Anything still open when we build gets a clearly labeled placeholder.</p>
+  <table class="deliv">
+    <tr><th>Deliverable</th><th>Used on</th><th>Status</th></tr>
+    <tr><td><b>Testimonials</b>: 3&ndash;5 short quotes with name, title and organization, plus permission.</td><td>Home, Work With Us</td><td><span class="tag todo">Coming soon</span></td></tr>
+    <tr><td><b>Choreography photos</b> (4&ndash;8).</td><td>Choreography</td><td><span class="tag todo">Coming soon</span></td></tr>
+    <tr><td><b>Choreography reel</b> link (YouTube or Vimeo).</td><td>Choreography</td><td><span class="tag todo">Coming soon</span></td></tr>
+    <tr><td><b>Instagram</b> link.</td><td>Footer, creative invitation</td><td><span class="tag todo">Coming soon</span></td></tr>
+    <tr><td><b>A larger or vector logo</b>, only if the logo ever needs to appear big. Not blocking.</td><td>Hero (optional)</td><td><span class="tag todo">Nice to have</span></td></tr>
+  </table>
+  <h3>Received <span class="tag src">Source</span></h3>
+  <p class="note">Nov 29: logos (2 PNGs), headshot, 21 workshop and art photos, 4 sample-work stories, hero copy, core beliefs, consulting intro, formats, podcast episode with cover art, contact email, store links, LinkedIn, choreography bio, clean Facilitator Kit, design samples. Confirmed later: the AZ ACEs and AZCASE claims are accurate; organization licensing goes through the contact form. Second reply (Nov 29): resume PDF, a third example training (Trauma-Informed Basics), photo consent, and decisions: no booking link, no email list, product images from the stores. White logo versions made by us at her request. Everything is in <code>docs/source/</code>, summarized in <code>content-from-jessica-2026-11-29.md</code>.</p>
+</main>
+</body>
+</html>
