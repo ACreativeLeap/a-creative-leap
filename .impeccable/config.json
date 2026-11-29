@@ -15,5 +15,6 @@
         "reason": "Claude: Jessica's brand guide (docs/source/brand-guide.md) specifies pill-shaped Oswald all-caps eyebrow tags above titles as a brand element"
       }
     ]
-  }
+  },
+  "telemetry": false
 }

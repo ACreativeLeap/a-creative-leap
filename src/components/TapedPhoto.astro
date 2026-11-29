@@ -14,7 +14,7 @@ const { src, alt, tilt = -2, tape = 'green', turnLeft = false } = Astro.props;
   .photo { position: relative; margin: .9rem .65rem; padding: .55rem; background: #fffdf8; box-shadow: 1px 5px 12px #27192126; transform: rotate(var(--tilt)); }
   .photo::after { content: ''; position: absolute; top: -.8rem; left: calc(50% - 2.6rem); width: 5.2rem; height: 1.65rem; transform: rotate(-5deg); background: repeating-linear-gradient(110deg, #ffffff35 0 2px, transparent 2px 6px), var(--tape); opacity: .84; clip-path: polygon(2% 0, 100% 4%, 97% 25%, 100% 36%, 96% 64%, 100% 100%, 0 96%, 3% 78%, 0 59%, 3% 36%, 0 16%); pointer-events: none; }
   .frame :global(img) { display: block; width: 100%; height: auto; }
-  .turned .frame { aspect-ratio: var(--turned-aspect); overflow: hidden; }
+  .turned .frame { position: relative; aspect-ratio: var(--turned-aspect); overflow: hidden; }
   .turned :global(img) { position: absolute; top: 50%; left: 50%; width: var(--turned-image-width); max-width: none; transform: translate(-50%, -50%) rotate(-90deg); }
   .green { --tape: var(--green); } .plum { --tape: var(--plum); } .blue { --tape: var(--steel-blue); } .purple { --tape: var(--soft-purple); }
 </style>

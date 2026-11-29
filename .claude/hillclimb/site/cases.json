@@ -1,0 +1,19 @@
+[
+ {"id":"home-desktop","split":"train","purpose":"Home page at desktop width: who Jessica is, beliefs, three ways to work together, trust, and a path to contact."},
+ {"id":"home-mobile","split":"test","purpose":"Home page on a phone: same content, the visitor scrolling from a business card link."},
+ {"id":"work-desktop","split":"test","purpose":"Work With Us: services, trainings and sample project stories that sell consulting."},
+ {"id":"work-mobile","split":"train","purpose":"Work With Us on a phone."},
+ {"id":"story-open-desktop","split":"train","purpose":"A sample-project story opened in an overlay from the Work With Us page."},
+ {"id":"shop-desktop","split":"train","purpose":"Shop: trauma-informed tees (Printify) and digital downloads (Etsy), linking out to the stores."},
+ {"id":"shop-mobile","split":"test","purpose":"Shop on a phone."},
+ {"id":"talk-desktop","split":"train","purpose":"Let's Talk contact page: name, email, message form that emails Jessica."},
+ {"id":"talk-mobile","split":"train","purpose":"Let's Talk contact form on a phone."},
+ {"id":"talk-error-mobile","split":"test","purpose":"Contact form after a failed send: the visitor's text kept and Jessica's email offered instead."},
+ {"id":"talk-success-desktop","split":"train","purpose":"Contact form after a successful send: confirmation."},
+ {"id":"meet-desktop","split":"test","purpose":"Meet Jessica: first-person bio, credentials, resume download, podcast."},
+ {"id":"meet-mobile","split":"train","purpose":"Meet Jessica on a phone."},
+ {"id":"choreo-desktop","split":"train","purpose":"Choreography: Jessica's dance bio and a photo gallery of productions she choreographed."},
+ {"id":"choreo-mobile","split":"test","purpose":"Choreography on a phone."},
+ {"id":"menu-open-mobile","split":"train","purpose":"Phone navigation menu opened from the header."},
+ {"id":"notfound-desktop","split":"train","purpose":"404 page for a broken link."}
+]
