@@ -13,7 +13,7 @@ const photos = import.meta.glob<ImageMetadata>('../assets/photos/*', { import: '
 const projectAlt: Record<string, string> = {
   'Paws for Youth facilitation.jpg': 'Paws for Youth workshop participants discussing ideas next to a wall of sticky notes',
   'AZCASE convening.jpg': 'Afterschool professionals gathered at an AZCASE convening',
-  'dfl-logo.webp': 'Desert Foothills Library logo',
+  'dfl-slide.jpg': 'Title slide of the Desert Foothills Library program data analysis, showing the library building',
   'AZ ACES Resilience Empowerment Project.jpg': 'Participants in the AZ ACEs Resilience Empowerment Project',
 };
 ---
@@ -62,7 +62,7 @@ const projectAlt: Record<string, string> = {
 
   <Section tone="warm">
     <h2>Sample work</h2>
-    <div class="projects">{consulting.projects.map((project, index) => <ProjectCard {...project} id={`project-story-${index + 1}`} crop={project.photo === 'Paws for Youth facilitation.jpg' ? '50% 22%' : undefined} contain={project.org === 'Desert Foothills Library'} photo={project.photo ? photos[`../assets/photos/${project.photo}`] : undefined} photoAlt={project.photo ? projectAlt[project.photo] : undefined} />)}</div>
+    <div class="projects">{consulting.projects.map((project, index) => <ProjectCard {...project} id={`project-story-${index + 1}`} crop={project.photo === 'Paws for Youth facilitation.jpg' ? '50% 22%' : project.photo === 'dfl-slide.jpg' ? '50% 0%' : undefined} photo={project.photo ? photos[`../assets/photos/${project.photo}`] : undefined} photoAlt={project.photo ? projectAlt[project.photo] : undefined} />)}</div>
   </Section>
   <Section>
     <h2>Collaborators</h2>

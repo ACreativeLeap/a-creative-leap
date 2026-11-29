@@ -29,7 +29,7 @@ export const consulting = {
     },
     {
       org: 'Desert Foothills Library',
-      photo: 'dfl-logo.webp', // TODO: swap for Jessica's DFL slide image when it arrives (see CONTENT-TODO.md)
+      photo: 'dfl-slide.jpg',
       summary: 'Turning program and community data into clear findings the library can share with funders and the board.',
       story: [
         'Desert Foothills Library wanted to know more about the community programs it offered. Its questions included: Which programs are the most consistently attended? Which rooms are used the most? Which rentals bring in the most income? The library was already collecting information about its programs and community, but it needed a way to understand what that information was saying and share it with confidence. We worked with library leadership to:',
