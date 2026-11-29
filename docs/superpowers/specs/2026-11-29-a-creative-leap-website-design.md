@@ -213,7 +213,7 @@ Copy below marked "verbatim" comes from the source files exactly. Anything not m
 Written in first person ("I").
 - Headshot (`Jessica Flowers Headshot.jpg`), and the draft bio from the outline.
 - **Highlights:** her certifications, 20+ years with nonprofits, BA Theatre (ASU), her Gallup strengths, and key projects. Source: the resume.
-- **Download my resume (PDF):** `Jessica Flowers Resume.pdf`. <!-- OPEN: confirm with Jessica that publishing her personal email and phone in the PDF is OK -->
+- **Download my resume (PDF):** `Jessica Flowers Resume.pdf`. Published as-is (Lucas confirmed, Nov 29).
 - An "I also dance" link → `/choreography`.
 - **Podcasts & Press:** one entry for now.
 - The `Free Arts keynote speech.jpg` photo fits here.
@@ -261,7 +261,7 @@ The living list stays at the bottom of `experience-and-design-language.html` ("D
 Everything is in `docs/source/`. The build copies what it uses into the site and resizes or optimizes it there; the originals stay untouched.
 - **Photos** (`assets/photos/`, 22 full-size images): `content-from-jessica-2026-11-29.md` has a table of what each shows and a suggested use. Every photo needs alt text. Serve them as responsive, modern formats (Astro's image pipeline).
 - **Podcast cover:** `assets/podcast/the-unvarnished-edit-cover.jpg`.
-- **Resume:** `assets/documents/Jessica Flowers Resume.pdf`. It contains her personal email and phone. Lucas to confirm with Jessica that it's fine to publish as-is.
+- **Resume:** `assets/documents/Jessica Flowers Resume.pdf`. It contains her personal email and phone; Lucas confirmed it's fine to publish as-is.
 - **Design samples** (`design-samples/`): the Master Template, the notebook textures (washi tape, torn paper), the Facilitator Kit and the extracted motif images. Use them as reference and for textures. The rings and brush strokes should be rebuilt as SVG, not used as bitmaps.
 - **Repo icon:** replace the rose-red placeholder `assets/icon.svg` with an on-brand mark.
 

@@ -379,4 +379,4 @@ tests/e2e/*.spec.ts         Playwright (runs against `astro preview`)
   - §12 assets → Task 3
   - §13 quality bar → Task 10
   - §15 deploy → `DEPLOY.md` (deployment itself waits for Lucas)
-- **Open item carried from the spec:** whether the resume PDF (with her personal email and phone) is published as-is. Task 3 ships it as-is. If Jessica says no, swap the file or remove the link and the `resume link` assertion.
+- **Resume:** published as-is (Lucas confirmed).
