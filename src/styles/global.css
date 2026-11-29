@@ -69,3 +69,7 @@ h3 { font: 700 1.25rem/1.3 var(--font-body); }
 .prose { max-width: 66ch; }
 @media (min-width: 48rem) { .split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+
+/* Even line breaks: no lone words on paragraph last lines, balanced headings. */
+p, li, figcaption { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
