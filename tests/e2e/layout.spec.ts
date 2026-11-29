@@ -10,6 +10,16 @@ test('every route returns 200 and has one h1', async ({ page }) => {
   }
 });
 
+test('titles are decoded text', async ({ page }) => {
+  await page.goto('/lets-talk');
+  expect(await page.title()).toBe("Let's Talk | A Creative Leap");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', "Let's Talk | A Creative Leap");
+  for (const route of routes) {
+    await page.goto(route);
+    expect(await page.title(), route).not.toContain('&');
+  }
+});
+
 test('nav links', async ({ page }, info) => {
   await page.goto('/');
   const nav = page.locator('header nav');
