@@ -4,15 +4,17 @@ import dance from '../assets/photos/hero-dance.jpg';
 import heart from '../assets/photos/hero-heart.jpg';
 import stickyNotes from '../assets/photos/Sticky Notes Jessica.jpg';
 
+// All photos share one frame (left edge at 42% on desktop) so each new paint fully covers the last;
+// framing within it is set per photo with object-position.
 const photos = [
-  { src: dance, alt: 'Color of Dance, Jessica Flowers’s painting of a dancer in motion', position: '50% 10%', start: '46%' },
-  { src: stickyNotes, alt: 'Jessica Flowers laughing over a pile of colorful sticky notes at a workshop', position: '50% 34%', start: '44%' },
-  { src: heart, alt: 'Two hands cupping a heart-shaped stone against a painted background', position: '58% 44%', start: '30%' },
+  { src: dance, alt: 'Color of Dance, Jessica Flowers’s painting of a dancer in motion', position: '50% 10%' },
+  { src: stickyNotes, alt: 'Jessica Flowers laughing over a pile of colorful sticky notes at a workshop', position: '50% 34%' },
+  { src: heart, alt: 'Two hands cupping a heart-shaped stone against a painted background', position: '58% 44%' },
 ];
 ---
 <div class="hero-media" id="hero-photos" aria-hidden="true" title="Click to pause or resume the photos">
-  {photos.map(({ src, alt, position, start }, index) => (
-    <div class="hero-slide" data-current={index === 0 ? '' : undefined} style={{ '--crop': position, '--image-start': start }}>
+  {photos.map(({ src, alt, position }, index) => (
+    <div class="hero-slide" data-current={index === 0 ? '' : undefined} style={{ '--crop': position}}>
       <PaintReveal src={src} alt={alt} priority={index === 0} />
     </div>
   ))}
@@ -101,7 +103,7 @@ const photos = [
   :global(.hero-pending) .hero-slide { opacity: 0; }
   .hero-slide :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--crop); }
   @media (min-width: 48rem) {
-    .hero-slide { inset-inline-start: var(--image-start); }
+    .hero-slide { inset-inline-start: 42%; }
     .hero-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #2c1a2b, transparent 26%); pointer-events: none; }
   }
 </style>
