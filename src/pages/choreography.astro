@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import TapedPhoto from '../components/TapedPhoto.astro';
-import feature from '../assets/photos/choreography/chicago-3.jpg';
+import feature from '../assets/photos/choreography/feature-portrait.jpg';
 import { people } from '../data/people';
 const photos = import.meta.glob<ImageMetadata>('../assets/photos/**/*', { import: 'default', eager: true });
 
@@ -40,10 +40,10 @@ const reels = [
         {people.choreoBio.split('\n\n').map(paragraph => <p>{paragraph}</p>)}
         <p class="booking">Interested in choreography for your production or event? <a class="btn btn-primary" href="/lets-talk">Let's talk</a></p>
       </div>
-      <div>
+      <div class="feature">
         {reel
           ? <iframe src={reel} title="Jessica Flowers choreography reel" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          : <TapedPhoto src={feature} alt="Chicago: dancers framed by a giant feathered fan, choreographed by Jessica Flowers" tilt={3} tape="purple" />}
+          : <TapedPhoto src={feature} alt="Chicago: smiling dancers framed by a giant teal feathered fan, choreographed by Jessica Flowers" tilt={3} tape="purple" />}
       </div>
     </div>
   </Section>
@@ -104,6 +104,7 @@ const reels = [
 <style>
   iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
   .booking { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.5rem; font-weight: 700; color: var(--plum); }
+  .feature { align-self: start; width: min(100%, 30rem); margin-inline: auto; }
   .reels { display: grid; gap: 2rem 1.5rem; }
   .reel h2 { margin: 0 0 .6rem; }
   .stage { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; overflow: hidden; border: 0; border-radius: var(--radius); background: #2c1a2b; cursor: pointer; font: inherit; text-align: left; }

@@ -66,6 +66,8 @@ for (const [id, device, path, act, viewportOnly] of cases) {
   });
   await page.waitForTimeout(300);
   if (act) await act(page);
+  await page.evaluate(() => Promise.all(Array.from(document.images, img => Promise.race([img.decode().catch(() => {}), new Promise(r => setTimeout(r, 3000))]))));
+  await page.waitForTimeout(500);
   const kind = device === desktop ? 'desktop' : 'mobile';
   const height = Math.min(await page.evaluate(() => document.documentElement.scrollHeight), MAX[kind]);
   await page.screenshot({ path: `${out}/${id}.png`, ...(viewportOnly ? {} : { fullPage: true, clip: { x: 0, y: 0, width: device.viewport.width, height } }) });
