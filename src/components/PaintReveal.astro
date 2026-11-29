@@ -48,6 +48,10 @@ const bristles = Array.from({ length: 26 }, (_, i) => {
             <path d={d} transform={`translate(0 ${y})`} pathLength="1"
               stroke-width={width} stroke-opacity={opacity} data-brush={band} data-lead={lead} />))}
         </g>
+        <!-- trailing fill: closes the dry-brush gaps behind each pass, oldest paint first -->
+        <g fill="none" stroke="white" stroke-linecap="butt">
+          {strokes.map((d, band) => <path d={d} pathLength="1" stroke-width={BRUSH * .86} data-fill-band={band} />)}
+        </g>
         <rect width="1" height="1" fill="white" opacity="0" data-fill />
       </mask>
     </defs>
@@ -58,5 +62,5 @@ const bristles = Array.from({ length: 26 }, (_, i) => {
   .mask-defs { position: absolute; pointer-events: none; }
   .paint-image { position: relative; height: 100%; }
   .paint-image.paint-active { mask: var(--brush-mask); }
-  [data-brush] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  [data-brush], [data-fill-band] { stroke-dasharray: 1; stroke-dashoffset: 1; }
 </style>

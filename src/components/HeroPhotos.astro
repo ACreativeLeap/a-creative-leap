@@ -48,10 +48,19 @@ const photos = [
         { strokeDashoffset: 0, offset: 1 },
       ], { duration: speeds[band], delay: starts[band] + Number(path.dataset.lead ?? 0), fill: 'both' });
     });
-    // Fill the dry-brush gaps softly at the end so the photo doesn't pop in.
+    // Gaps fill in behind the brush as it moves: each pass's fill trails it and moves slower,
+    // so the oldest paint is solid first and the newest stays streaky longest.
+    for (const path of slide.querySelectorAll<SVGPathElement>('[data-fill-band]')) {
+      const band = Number(path.dataset.fillBand);
+      animations.push(path.animate(
+        [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+        { duration: speeds[band] + 600, delay: starts[band] + 260, easing: 'cubic-bezier(.4,.2,.4,1)', fill: 'both' },
+      ));
+    }
+    // Last few streaks at the very edges settle softly so the photo doesn't pop in.
     const fill = slide.querySelector('[data-fill]');
     if (fill) animations.push(fill.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 450, delay: starts.at(-1)! + speeds.at(-1)! - 200, easing: 'ease-out', fill: 'both',
+      duration: 350, delay: starts.at(-1)! + speeds.at(-1)! + 500, easing: 'ease-out', fill: 'both',
     }));
     await Promise.allSettled(animations.map(animation => animation.finished));
     for (const current of slides) current.removeAttribute('data-current');
