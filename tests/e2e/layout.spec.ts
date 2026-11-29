@@ -51,7 +51,7 @@ test('footer', async ({ page }) => {
 test('missing URLs return the custom 404', async ({ page }) => {
   const result = await page.goto('/this-page-does-not-exist');
   expect(result?.status()).toBe(404);
-  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'This page took a leap somewhere else' })).toBeVisible();
 });
 
 test('mobile menu closes when focus leaves it', async ({ page }, info) => {

@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Section from './Section.astro';
 import ContactForm from './ContactForm.astro';
-import LineArt from './LineArt.astro';
 import { site } from '../data/site';
 interface Props { state?: 'sent' | 'error' | 'license' }
 const { state } = Astro.props;
@@ -12,7 +11,6 @@ const description = "Have a program idea, a team that needs support, or a questi
   <Section tone="tint">
     <div class="split">
       <div class="intro">
-        <div><LineArt name="spark" onGreen /></div>
         <h1>Let's Talk</h1>
         <p class="lede">{description}</p>
         <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
@@ -23,6 +21,5 @@ const description = "Have a program idea, a team that needs support, or a questi
 </Base>
 <style>
   .intro { align-self: start; }
-  h1 { margin-top: .7rem; }
   .email { font-weight: 700; overflow-wrap: anywhere; }
 </style>

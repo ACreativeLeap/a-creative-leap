@@ -46,8 +46,14 @@ test('biography and choreography publish supplied assets', async ({ page, reques
   await page.getByRole('link', { name: 'I also dance' }).click();
   await expect(page.locator('main')).toContainText('150 musical productions');
   await expect(page.locator('iframe')).toHaveCount(0);
-  await expect(page.locator('#choreography-gallery figure')).toHaveCount(32);
-  await expect(page.locator('#choreography-gallery img').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Musicals', level: 2 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Show Choir', level: 2 })).toBeVisible();
+  await expect(page.getByText(/placeholder/i)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Musicals: see all 9 photos' }).click();
+  await expect(page.getByRole('dialog', { name: 'Musicals' }).locator('img')).toHaveCount(9);
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Show Choir: see all 23 photos' }).click();
+  await expect(page.getByRole('dialog', { name: 'Show Choir' }).locator('img')).toHaveCount(23);
 });
 
 test('shop links connect to both storefronts and organization licensing', async ({ page }) => {

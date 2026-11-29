@@ -1,10 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
+import LineArt from '../components/LineArt.astro';
 ---
 <Base noindex title="Page not found | A Creative Leap" description="Creative, responsive approaches to support individuals and organizations.">
-  <Section>
-    <h1>Page not found</h1>
-    <p>The page may have moved. <a href="/">Back to A Creative Leap</a></p>
+  <Section tone="tint">
+    <div class="lost">
+      <LineArt name="arrow" onGreen />
+      <h1>This page took a leap somewhere else</h1>
+      <p class="lede">The page may have moved. Here are a few good places to start:</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/">Go to the home page</a>
+        <a href="/work-with-us">Work With Us</a>
+        <a href="/meet-jessica">Meet Jessica</a>
+        <a href="/lets-talk">Let's Talk</a>
+      </div>
+    </div>
   </Section>
 </Base>
+<style>
+  .lost { min-height: 45vh; display: grid; align-content: center; gap: .5rem; }
+  .lost .actions { gap: .75rem 1.5rem; font-weight: 700; }
+  h1 { max-width: 18ch; text-wrap: balance; }
+</style>

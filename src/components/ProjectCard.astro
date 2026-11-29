@@ -21,7 +21,7 @@ const { id, org, summary, story, photo, photoAlt, crop = 'center', contain } = A
   <div class="summary-copy">
     <h3>{org}</h3>
     <p>{summary}</p>
-    <button class="story-link" type="button" popovertarget={id} aria-label={`Read the story: ${org}`}>Read the story <span aria-hidden="true">↗</span></button>
+    <button class="story-link" type="button" popovertarget={id} aria-label={`Read the story: ${org}`}>Read the story <span aria-hidden="true">→</span></button>
   </div>
   <div id={id} class="story" popover="auto" role="dialog" aria-labelledby={`${id}-title`}>
     <header>
@@ -31,12 +31,16 @@ const { id, org, summary, story, photo, photoAlt, crop = 'center', contain } = A
     {story.split('\n\n').map(paragraph => /^1\. /.test(paragraph)
       ? <ol>{paragraph.split('\n').map(item => <li>{item.replace(/^\d+\. /, '')}</li>)}</ol>
       : <p>{paragraph}</p>)}
+    <footer>
+      <p>Working on something similar?</p>
+      <a class="btn btn-primary" href="/lets-talk">Let's Talk</a>
+    </footer>
   </div>
 </article>
 <style>
   .project { min-width: 0; background: var(--white); border: 1px solid #67457237; border-radius: var(--radius); }
   .project-photo :global(img), .illustration { width: 100%; aspect-ratio: 2; object-fit: cover; object-position: var(--crop); display: block; border-radius: var(--radius) var(--radius) 0 0; }
-  .contain :global(img) { object-fit: contain; background: var(--warm-gray); }
+  .contain :global(img) { object-fit: contain; padding: 10% 22%; background: var(--warm-gray); }
   .illustration { display: grid; place-items: center; background: radial-gradient(ellipse at center, #fff7, transparent), var(--plum-tint); }
   .illustration :global(svg) { width: 5rem; height: 5rem; }
   .summary-copy { display: grid; gap: .55rem; padding: 1.2rem; }
@@ -45,9 +49,11 @@ const { id, org, summary, story, photo, photoAlt, crop = 'center', contain } = A
   button { font: inherit; color: var(--steel-blue); cursor: pointer; }
   .story-link { justify-self: start; border: 0; background: transparent; padding: .35rem 0; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; text-align: left; }
   .story { position: fixed; inset: 0; width: min(40rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; padding: clamp(1.2rem, 4vw, 2.2rem); color: var(--charcoal); background: var(--white); border: 1px solid #67457237; border-radius: var(--radius); box-shadow: 0 .75rem 3rem #22152540; }
-  .story::backdrop { background: #241522a8; }
+  .story::backdrop { background: #241522d0; }
+  .story footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid #67457237; }
+  .story footer p { margin: 0; font-weight: 700; color: var(--plum); }
+  .story h2 { text-wrap: balance; }
   header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
   .close { flex: 0 0 2.75rem; height: 2.75rem; border: 1px solid var(--soft-purple); background: white; border-radius: 50%; font-size: 1.7rem; line-height: 1; }
-  .story p:last-child { margin-bottom: 0; }
   ol { padding-left: 1.5rem; }
 </style>

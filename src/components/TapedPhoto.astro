@@ -8,7 +8,7 @@ const { src, alt, tilt = -2, tape = 'green', turnLeft = false } = Astro.props;
   '--turned-aspect': turnLeft ? `${src.height} / ${src.width}` : undefined,
   '--turned-image-width': turnLeft ? `${100 * src.width / src.height}%` : undefined,
 }}>
-  <div class="frame"><Image src={src} alt={alt} width={820} format="webp" /></div>
+  <div class="frame"><Image src={src} alt={alt} width={820} format="webp" loading="eager" /></div>
 </figure>
 <style>
   .photo { position: relative; margin: .9rem .65rem; padding: .55rem; background: #fffdf8; box-shadow: 1px 5px 12px #27192126; transform: rotate(var(--tilt)); }

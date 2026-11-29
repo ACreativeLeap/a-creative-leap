@@ -3,8 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import TapedPhoto from '../components/TapedPhoto.astro';
-import Placeholder from '../components/Placeholder.astro';
-import painting from '../assets/photos/color of dance.jpg';
+import feature from '../assets/photos/choreography/chicago-3.jpg';
 import { people } from '../data/people';
 const photos = import.meta.glob<ImageMetadata>('../assets/photos/**/*', { import: 'default', eager: true });
 
@@ -22,7 +21,16 @@ function getEmbed(source: string) {
   } catch {}
 }
 const reel = getEmbed(people.reelUrl);
-const gallery = people.gallery.map(({ file, alt }) => ({ photo: photos[`../assets/photos/${file}`], alt })).filter(item => item.photo);
+const gallery = people.gallery.map(({ file, alt }) => ({ photo: photos[`../assets/photos/${file}`], alt, key: file.replace(/^.*\//, '').replace(/-\d+\.\w+$/, '') })).filter(item => item.photo);
+// Shadow Mountain musicals (Jessica's first photo folder); everything else is show choir.
+const MUSICALS = new Set(['chicago', 'come-from-away', 'hadestown', 'solo']);
+const nameOf = (alt: string) => alt.split(':')[0].replace(' choreographed by Jessica Flowers', '');
+// In the full grid, keep each show's photos together (shows in carousel order).
+const byShow = <T extends { key: string }>(items: T[]) => Object.values(Object.groupBy(items, item => item.key)).flat() as T[];
+const reels = [
+  { id: 'musicals', title: 'Musicals', photos: gallery.filter(item => MUSICALS.has(item.key)) },
+  { id: 'show-choir', title: 'Show Choir', photos: gallery.filter(item => !MUSICALS.has(item.key)) },
+].filter(reel => reel.photos.length);
 ---
 <Base title="Choreography | A Creative Leap" description="Jessica Flowers brings accessible, emotionally resonant choreography to musical productions, show choir sets, and workshops.">
   <Section tone="warm">
@@ -30,65 +38,91 @@ const gallery = people.gallery.map(({ file, alt }) => ({ photo: photos[`../asset
       <div>
         <h1>Choreography</h1>
         {people.choreoBio.split('\n\n').map(paragraph => <p>{paragraph}</p>)}
-        <p>Interested in choreography for your production or event? <a href="/lets-talk">Let's talk.</a></p>
+        <p class="booking">Interested in choreography for your production or event? <a class="btn btn-primary" href="/lets-talk">Let's talk</a></p>
       </div>
       <div>
         {reel
           ? <iframe src={reel} title="Jessica Flowers choreography reel" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          : <Placeholder label="Choreography reel" note="Jessica sending" />}
-        {!gallery.length && <>
-          <TapedPhoto src={painting} alt="Color of Dance, Jessica Flowers's painting of a dancer in motion" tilt={3} tape="purple" />
-          <Placeholder label="Choreography photos" note="Jessica sending" />
-        </>}
+          : <TapedPhoto src={feature} alt="Chicago: dancers framed by a giant feathered fan, choreographed by Jessica Flowers" tilt={3} tape="purple" />}
       </div>
     </div>
   </Section>
-  {gallery.length > 0 && <Section>
-    <h2 id="gallery-title">Gallery</h2>
-    <div class="gallery" id="choreography-gallery" role="region" aria-labelledby="gallery-title" tabindex="0">
-      {gallery.map(item => <figure>
-        <Image src={item.photo} alt={item.alt} width={Math.min(item.photo.width, 1200)} widths={[480, 760, 1200].filter(width => width < item.photo.width)} sizes="(max-width: 760px) 90vw, 70vw" format="webp" />
-      </figure>)}
+  {reels.length > 0 && <Section>
+    <div class="reels" id="choreography-reels">
+      {reels.map(({ id, title, photos }) => <section class="reel" aria-labelledby={`${id}-title`}>
+        <h2 id={`${id}-title`}>{title}</h2>
+        <button class="stage" type="button" popovertarget={`${id}-all`} aria-label={`${title}: see all ${photos.length} photos`}>
+          {photos.map((item, index) => <Image src={item.photo} alt={item.alt} width={1200} widths={[480, 760, 1200]}
+            sizes="(min-width: 60rem) 45vw, 92vw" format="webp" data-name={nameOf(item.alt)} data-active={index === 0 ? '' : undefined} />)}
+          <span class="stage-bar">
+            <span class="show-name" aria-hidden="true">{nameOf(photos[0].alt)}</span>
+            <span class="see-all">See all {photos.length} photos</span>
+          </span>
+        </button>
+        <div class="viewer" id={`${id}-all`} popover="auto" role="dialog" aria-labelledby={`${id}-all-title`}>
+          <header>
+            <h3 id={`${id}-all-title`}>{title}</h3>
+            <button class="close" type="button" popovertarget={`${id}-all`} popovertargetaction="hide" aria-label="Close">×</button>
+          </header>
+          <ul class="viewer-grid">
+            {byShow(photos).map(item => <li><figure>
+              <Image src={item.photo} alt={item.alt} width={760} widths={[380, 760]} sizes="(min-width: 60rem) 18rem, 46vw" format="webp" loading="lazy" />
+              <figcaption>{nameOf(item.alt)}</figcaption>
+            </figure></li>)}
+          </ul>
+        </div>
+      </section>)}
     </div>
-    {gallery.length > 1 && <div class="gallery-controls" hidden>
-      <button type="button" aria-controls="choreography-gallery" aria-label="Previous choreography photo">← Previous</button>
-      <button type="button" aria-controls="choreography-gallery" aria-label="Next choreography photo">Next →</button>
-    </div>}
   </Section>}
 </Base>
 <script>
-  const gallery = document.querySelector<HTMLElement>('#choreography-gallery');
-  const controls = document.querySelector<HTMLElement>('.gallery-controls');
-  if (gallery && controls) {
-    const [previous, next] = controls.querySelectorAll<HTMLButtonElement>('button');
-    const photos = Array.from(gallery.querySelectorAll('figure'));
-    const update = () => {
-      previous.disabled = gallery.scrollLeft <= 1;
-      next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1;
-    };
-    const go = (direction: number) => {
-      const current = photos.reduce((nearest, photo, index) =>
-        Math.abs(photo.offsetLeft - gallery.scrollLeft) < Math.abs(photos[nearest].offsetLeft - gallery.scrollLeft) ? index : nearest, 0);
-      const photo = photos[current + direction];
-      if (photo) gallery.scrollTo({
-        left: photo.offsetLeft,
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-      });
-    };
-    previous.addEventListener('click', () => go(-1));
-    next.addEventListener('click', () => go(1));
-    gallery.addEventListener('scroll', update, { passive: true });
-    new ResizeObserver(update).observe(gallery);
-    controls.hidden = false;
-    update();
-  }
+  // Each carousel advances every 4.5s (the second offset by half a beat), pausing while hovered, focused or open.
+  const DELAY = 4500;
+  document.querySelectorAll<HTMLElement>('#choreography-reels .reel').forEach((reel, n) => {
+    const stage = reel.querySelector<HTMLElement>('.stage')!;
+    const frames = Array.from(stage.querySelectorAll('img'));
+    const label = stage.querySelector<HTMLElement>('.show-name')!;
+    const viewer = reel.querySelector<HTMLElement>('.viewer')!;
+    if (frames.length < 2) return;
+    let index = 0;
+    let held = false;
+    const hold = (on: boolean) => () => { held = on; };
+    stage.addEventListener('pointerenter', hold(true));
+    stage.addEventListener('pointerleave', hold(false));
+    stage.addEventListener('focusin', hold(true));
+    stage.addEventListener('focusout', hold(false));
+    setTimeout(() => setInterval(() => {
+      if (held || document.hidden || viewer.matches(':popover-open')) return;
+      frames[index].removeAttribute('data-active');
+      index = (index + 1) % frames.length;
+      frames[index].setAttribute('data-active', '');
+      label.textContent = frames[index].dataset.name ?? '';
+    }, DELAY), n * DELAY / 2);
+  });
 </script>
+
 <style>
   iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
-  .gallery { position: relative; display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: var(--radius); }
-  figure { flex: 0 0 100%; margin: 0; background: var(--warm-gray); scroll-snap-align: start; }
-  figure img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
-  .gallery-controls:not([hidden]) { display: flex; gap: .75rem; margin-top: .85rem; }
-  .gallery-controls button { min-height: 2.75rem; padding: .4rem .85rem; border: 1px solid var(--steel-blue); border-radius: var(--radius-pill); color: var(--steel-blue); background: white; font: inherit; cursor: pointer; }
-  .gallery-controls button:disabled { opacity: .55; cursor: default; }
+  .booking { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.5rem; font-weight: 700; color: var(--plum); }
+  .reels { display: grid; gap: 2rem 1.5rem; }
+  .reel h2 { margin: 0 0 .6rem; }
+  .stage { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; overflow: hidden; border: 0; border-radius: var(--radius); background: #2c1a2b; cursor: pointer; font: inherit; text-align: left; }
+  .stage :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s var(--ease); }
+  .stage :global(img[data-active]) { opacity: 1; }
+  .stage-bar { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .4rem 1rem; padding: 2.5rem 1rem .9rem; background: linear-gradient(0deg, #241522e6, transparent); color: var(--white); }
+  .show-name { font: 500 .95rem/1.2 var(--font-eyebrow); letter-spacing: .05em; text-transform: uppercase; }
+  .see-all { padding: .45rem .9rem; border-radius: var(--radius-pill); background: var(--white); color: var(--plum); font-weight: 700; font-size: .92rem; }
+  .stage:hover .see-all, .stage:focus-visible .see-all { background: var(--green); color: var(--charcoal); }
+  .stage:focus-visible { outline: 3px solid var(--steel-blue); outline-offset: 3px; }
+  .viewer { position: fixed; inset: 0; width: min(64rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 1.5rem); overflow: auto; overscroll-behavior: contain; padding: 0 clamp(1rem, 3vw, 1.75rem) clamp(1rem, 3vw, 1.75rem); background: var(--white); border: 0; border-radius: var(--radius); box-shadow: 0 .75rem 3rem #22152540; }
+  .viewer::backdrop { background: #241522d0; }
+  .viewer header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem .75rem; background: var(--white); }
+  .viewer h3 { margin: 0; color: var(--plum); font: 400 clamp(1.9rem, 4vw, 2.5rem)/1 var(--font-title); }
+  .close { flex: 0 0 2.75rem; height: 2.75rem; border: 1px solid var(--soft-purple); border-radius: 50%; background: white; color: var(--steel-blue); font-size: 1.7rem; line-height: 1; cursor: pointer; }
+  .viewer-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  figure { margin: 0; }
+  .viewer-grid :global(img) { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .5rem; }
+  figcaption { margin-top: .3rem; font: 500 .8rem/1.2 var(--font-eyebrow); letter-spacing: .04em; text-transform: uppercase; color: var(--steel-blue); }
+  @media (min-width: 48rem) { .viewer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
+  @media (min-width: 60rem) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

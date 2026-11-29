@@ -4,12 +4,11 @@ interface Props { title: string; line1: string; image: ImageMetadata; url: strin
 const { title, line1, image, url, line } = Astro.props;
 ---
 <article class="product">
-  <a href={url} target="_blank" rel="noopener noreferrer">
+  <a class="card-link" href={url} target="_blank" rel="noopener noreferrer">
     <Image src={image} alt={`Preview of ${title}`} widths={[300, 500]} sizes="(max-width: 640px) 90vw, 30vw" width={500} format="webp" />
     <div class="product-copy">
       <h3>{title}</h3>
       <p>{line1}</p>
-      {line === 'downloads' && <span class="product-link">View on Etsy <span aria-hidden="true">↗</span></span>}
     </div>
   </a>
 </article>
@@ -19,5 +18,10 @@ const { title, line1, image, url, line } = Astro.props;
   img { display: block; width: 100%; aspect-ratio: 1.18; object-fit: contain; padding: .65rem; background: #f3f1ec; border-radius: var(--radius) var(--radius) 0 0; }
   .product-copy { padding: 1rem 1.2rem 1.25rem; }
   p { margin-block: .45rem .85rem; }
-  .product-link { text-decoration: underline; text-underline-offset: .18em; color: var(--steel-blue); font-weight: 700; }
+  /* the whole card is the link: lift it on hover instead of underlining every line of text */
+  a { transition: box-shadow .2s var(--ease), transform .2s var(--ease); }
+  a:hover, a:focus-visible { text-decoration: none; box-shadow: 0 .5rem 1.2rem #67457230; transform: translateY(-2px); }
+  a:hover h3 { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: .15em; text-underline-offset: .2em; }
+  p { margin-bottom: 0; }
+  @media (prefers-reduced-motion: reduce) { a { transition: none; } a:hover { transform: none; } }
 </style>

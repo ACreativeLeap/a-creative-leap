@@ -1,6 +1,5 @@
 ---
 import { proof } from '../data/proof';
-import Placeholder from './Placeholder.astro';
 interface Props { limit?: number }
 const { limit = proof.testimonials.length } = Astro.props;
 const quotes = proof.testimonials.slice(0, limit);
@@ -13,7 +12,7 @@ const quotes = proof.testimonials.slice(0, limit);
       <figcaption>{[name, title, org].filter(Boolean).join(' · ')}</figcaption>
     </figure>)}
   </div>
-) : <Placeholder label="Testimonials" note="Jessica sending" />}
+) : null}
 <style>
   .quotes { margin-top: 2rem; }
   figure { margin: 1rem 0; max-width: 64ch; padding: 1.2rem 1.5rem; background: var(--plum-tint); border-radius: var(--radius); }

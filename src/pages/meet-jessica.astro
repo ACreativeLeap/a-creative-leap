@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
-import Button from '../components/Button.astro';
 import TapedPhoto from '../components/TapedPhoto.astro';
 import PodcastCards from '../components/PodcastCards.astro';
 import headshot from '../assets/photos/Jessica Flowers Headshot.jpg';
@@ -15,8 +14,8 @@ import { people } from '../data/people';
         <h1>Meet Jessica</h1>
         <p class="lede">{people.bio}</p>
         <div class="actions">
-          <a class="btn btn-primary" href="/resume/jessica-flowers-resume.pdf" download>Download my resume <span aria-hidden="true">↓</span></a>
-          <Button href="/choreography" variant="secondary">I also dance</Button>
+          <a class="btn btn-secondary" href="/resume/jessica-flowers-resume.pdf" download>Download my resume (PDF)</a>
+          <a class="dance" href="/choreography">I also dance <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="headshot"><TapedPhoto src={headshot} alt="Jessica Flowers" tilt={3} tape="plum" /></div>
@@ -39,6 +38,7 @@ import { people } from '../data/people';
   </Section>
 </Base>
 <style>
+  .dance { font-weight: 700; }
   .headshot { width: min(100%, 25rem); margin-inline: auto; }
   .headshot :global(img) { aspect-ratio: 1; object-fit: cover; object-position: center 36%; }
   ul { padding-left: 1.3rem; }

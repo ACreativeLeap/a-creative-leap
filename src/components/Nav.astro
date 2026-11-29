@@ -1,19 +1,21 @@
 ---
 import { site } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) => href.replace(/\/$/, '') === path ? 'page' : undefined;
 ---
 <header class="site-header">
   <a class="logo" href="/" aria-label="A Creative Leap, home"><img src="/logo-nav.webp" alt="A Creative Leap" width="320" height="172" /></a>
   <nav aria-label="Main">
     <ul class="links">
-      {site.nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      {site.nav.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
     </ul>
     <details class="menu">
-      <summary>Menu</summary>
+      <summary><span class="open-label">Menu</span><span class="close-label">Close</span></summary>
       <ul>
-        {site.nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {site.nav.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
       </ul>
     </details>
-    <a class="btn btn-primary talk" href="/lets-talk">Let's Talk</a>
+    <a class:list={['btn talk', { here: path === '/lets-talk' }]} href="/lets-talk" aria-current={current('/lets-talk')}>Let's Talk</a>
   </nav>
 </header>
 
@@ -55,6 +57,16 @@ import { site } from '../data/site';
     background: var(--white); box-shadow: 0 8px 16px rgba(46, 46, 46, 0.12);
   }
   ul a { display: block; padding: 0.6rem 0; color: var(--plum); font-weight: 700; text-decoration: none; }
+  .close-label, .menu[open] .open-label { display: none; }
+  .menu[open] .close-label { display: inline; }
+  .menu[open] summary { color: var(--white); background: var(--plum); }
+  /* the shadow doubles as a scrim over the page below the open menu */
+  .menu[open] ul { border-bottom: 3px solid var(--green); box-shadow: 0 100vh 0 100vh #2415227a; }
+  ul a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: .2em; text-underline-offset: .3em; }
+  /* Header contact stays visible but outlined, so each page's own green button is the one primary action. */
+  .talk { color: var(--plum); background: var(--white); border-color: var(--green); }
+  .talk:hover { background: var(--green); color: var(--charcoal); }
+  .talk.here { background: var(--plum-tint); border-color: var(--plum); }
   .talk { display: inline-flex; align-items: center; min-height: 2.75rem; white-space: nowrap; padding: .55rem 1.1rem; font-size: .95rem; }
 
   @media (min-width: 48rem) {
@@ -63,6 +75,6 @@ import { site } from '../data/site';
     nav { gap: 1.75rem; }
     .links { display: flex; gap: 1.75rem; padding: 0; }
     .links a { padding: 0.25rem 0; }
-    .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .links a:hover, .links a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: .18em; text-underline-offset: 6px; }
   }
 </style>

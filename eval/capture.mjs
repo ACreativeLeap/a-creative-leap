@@ -14,8 +14,8 @@ const mobile = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, is
 const MAX = { desktop: 2700, mobile: 2500 };
 
 const settleHero = async page => {
-  await page.waitForTimeout(3200);
-  await page.locator('#hero-photos').click({ position: { x: 20, y: 20 }, force: true }).catch(() => {});
+  await page.locator('#hero-photos .paint-image').first().waitFor();
+  await page.waitForFunction(() => document.querySelector('#hero-photos .paint-image')?.hasAttribute('data-painted'));
 };
 const failSend = async page => {
   await page.route('**/api/contact', route => route.fulfill({ status: 500, body: '{"ok":false}', contentType: 'application/json' }));
@@ -46,7 +46,7 @@ const cases = [
   ['choreo-desktop', desktop, '/choreography'],
   ['choreo-mobile', mobile, '/choreography'],
   ['menu-open-mobile', mobile, '/', async page => {
-    await page.waitForTimeout(3200);
+    await settleHero(page);
     await page.locator('details.menu summary').click();
     await page.waitForTimeout(300);
   }, true],
@@ -58,6 +58,7 @@ for (const [id, device, path, act, viewportOnly] of cases) {
   const context = await browser.newContext({ ...device, reducedMotion: 'no-preference' });
   const page = await context.newPage();
   await page.goto(base + path, { waitUntil: 'networkidle' });
+  if (path === '/') await page.locator('#hero-photos').click({ position: { x: 20, y: 20 }, force: true }); // pause the rotation on photo 1
   await page.evaluate(async () => { // load lazy images
     for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); }
     scrollTo(0, 0);

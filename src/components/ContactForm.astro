@@ -6,10 +6,13 @@ const { state } = Astro.props;
 ---
 <div class="contact-box">
   <div id="contact-success" tabindex="-1" hidden={state !== 'sent'}>
+    <p class="sent-mark" aria-hidden="true">✓</p>
     <h2>Thank you for reaching out!</h2>
-    <p>We'll get back to you within two business days.</p>
+    <p>Your message is on its way to Jessica.</p>
+    <p class="next">While you wait: <a href="/work-with-us">see our work</a> or <a href="/meet-jessica">meet Jessica</a>.</p>
   </div>
   <form id="contact-form" method="post" action="/api/contact" hidden={state === 'sent'}>
+    <p class="required-note">All fields are required.</p>
     <label for="contact-name">Name</label>
     <input id="contact-name" name="name" required maxlength={limits.name} autocomplete="name" aria-describedby="name-error" />
     <p class="field-error" id="name-error" hidden></p>
@@ -39,6 +42,11 @@ const { state } = Astro.props;
 <style>
   .contact-box { background: var(--white); border-radius: var(--radius); padding: clamp(1.2rem, 4vw, 2.15rem); box-shadow: .25rem .45rem .9rem #67457225; border: 1px solid #67457229; }
   label { display: block; font-weight: 700; color: var(--plum); margin-block: 1rem .35rem; }
+  .required-note { margin: 0 0 .25rem; font-size: .9rem; color: var(--soft-purple); }
+  .required-note + label { margin-top: .6rem; }
+  #contact-success h2 { text-wrap: balance; font-size: clamp(2rem, 3.4vw, 2.6rem); }
+  .sent-mark { display: grid; place-items: center; width: 3rem; height: 3rem; margin: 0 0 .75rem; border-radius: 50%; background: var(--green); color: var(--charcoal); font: 700 1.5rem/1 var(--font-body); }
+  .next { margin-bottom: 0; }
   label:first-child { margin-top: 0; }
   input, textarea { display: block; width: 100%; padding: .55rem .7rem; border: 1px solid var(--soft-purple); border-radius: .4rem; color: var(--charcoal); background: #fffcfe; font: inherit; }
   textarea { resize: vertical; }
