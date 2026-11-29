@@ -5,7 +5,7 @@ const { name, definition, icon } = Astro.props;
 const iconNames = { heart: 'heart', hands: 'hands', circle: 'people', sprout: 'leap', spark: 'spark' } as const;
 ---
 <li class="belief">
-  <div data-reveal><LineArt name={iconNames[icon as keyof typeof iconNames]} onGreen /></div>
+  <div><LineArt name={iconNames[icon as keyof typeof iconNames]} onGreen /></div>
   <h3>{name}</h3>
   <p>{definition}</p>
 </li>

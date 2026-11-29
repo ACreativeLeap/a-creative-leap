@@ -24,7 +24,7 @@ test('nav links', async ({ page }, info) => {
   await page.goto('/');
   const nav = page.locator('header nav');
   if (info.project.name === 'phone') await nav.locator('summary').click();
-  await expect(nav.getByRole('link', { name: 'We Believe' })).toHaveAttribute('href', '/#we-believe');
+  await expect(nav.getByRole('link', { name: 'About Us' })).toHaveAttribute('href', '/meet-jessica');
   await expect(nav.getByRole('link', { name: 'Work With Us' })).toHaveAttribute('href', '/work-with-us');
   await expect(nav.getByRole('link', { name: 'Shop' })).toHaveAttribute('href', '/shop');
   await expect(nav.getByRole('link', { name: "Let's Talk" })).toHaveAttribute('href', '/lets-talk');

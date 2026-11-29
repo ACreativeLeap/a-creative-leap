@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import TapedPhoto from '../components/TapedPhoto.astro';
@@ -43,11 +44,51 @@ const gallery = people.gallery.map(file => ({ photo: photos[`../assets/photos/${
     </div>
   </Section>
   {gallery.length > 0 && <Section>
-    <h2>Gallery</h2>
-    <div class="gallery">{gallery.map(item => <TapedPhoto src={item.photo} alt={item.alt} />)}</div>
+    <h2 id="gallery-title">Gallery</h2>
+    <div class="gallery" id="choreography-gallery" role="region" aria-labelledby="gallery-title" tabindex="0">
+      {gallery.map(item => <figure>
+        <Image src={item.photo} alt={item.alt} width={Math.min(item.photo.width, 1200)} widths={[480, 760, 1200].filter(width => width < item.photo.width)} sizes="(max-width: 760px) 90vw, 70vw" format="webp" />
+      </figure>)}
+    </div>
+    {gallery.length > 1 && <div class="gallery-controls" hidden>
+      <button type="button" aria-controls="choreography-gallery" aria-label="Previous choreography photo">← Previous</button>
+      <button type="button" aria-controls="choreography-gallery" aria-label="Next choreography photo">Next →</button>
+    </div>}
   </Section>}
 </Base>
+<script>
+  const gallery = document.querySelector<HTMLElement>('#choreography-gallery');
+  const controls = document.querySelector<HTMLElement>('.gallery-controls');
+  if (gallery && controls) {
+    const [previous, next] = controls.querySelectorAll<HTMLButtonElement>('button');
+    const photos = Array.from(gallery.querySelectorAll('figure'));
+    const update = () => {
+      previous.disabled = gallery.scrollLeft <= 1;
+      next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1;
+    };
+    const go = (direction: number) => {
+      const current = photos.reduce((nearest, photo, index) =>
+        Math.abs(photo.offsetLeft - gallery.scrollLeft) < Math.abs(photos[nearest].offsetLeft - gallery.scrollLeft) ? index : nearest, 0);
+      const photo = photos[current + direction];
+      if (photo) gallery.scrollTo({
+        left: photo.offsetLeft,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+    };
+    previous.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    gallery.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(gallery);
+    controls.hidden = false;
+    update();
+  }
+</script>
 <style>
   iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+  .gallery { position: relative; display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: var(--radius); }
+  figure { flex: 0 0 100%; margin: 0; background: var(--warm-gray); scroll-snap-align: start; }
+  figure img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
+  .gallery-controls:not([hidden]) { display: flex; gap: .75rem; margin-top: .85rem; }
+  .gallery-controls button { min-height: 2.75rem; padding: .4rem .85rem; border: 1px solid var(--steel-blue); border-radius: var(--radius-pill); color: var(--steel-blue); background: white; font: inherit; cursor: pointer; }
+  .gallery-controls button:disabled { opacity: .55; cursor: default; }
 </style>

@@ -3,9 +3,9 @@ export const proof = {
     { name: 'Disney', logo: '/collaborators/disney.svg' },
     { name: 'Paws for Youth', logo: '/collaborators/paws.png' },
     { name: 'ICAN', logo: '/collaborators/ican.png' },
-    { name: 'Desert Foothills Library' },
-    { name: 'AZ ACEs Consortium' },
-    { name: 'AZ Center for Afterschool Excellence' },
+    { name: 'Desert Foothills Library', logo: '/collaborators/desert-foothills-library.webp' },
+    { name: 'AZ ACEs Consortium', logo: '/collaborators/aces-consortium.png' },
+    { name: 'AZ Center for Afterschool Excellence', logo: '/collaborators/azcase.png' },
   ] as { name: string; logo?: string }[],
   testimonials: [] as { quote: string; name: string; title: string; org: string }[],
   podcasts: [

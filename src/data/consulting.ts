@@ -6,6 +6,7 @@ export const consulting = {
     { name: 'Data & Evaluation Systems', description: 'Simple, useful ways to track your impact, so you can tell your story to funders, boards, and your community.' },
     { name: 'Creative Facilitation', description: 'Retreats, planning sessions, and community conversations that use art, movement, and play to get people talking and thinking.' },
     { name: 'Trauma-Informed Training', description: 'Practical, regulation-centered training for staff and volunteers. See example trainings below.' },
+    { name: 'Design Your Own', description: "Tell us what your team needs, and we'll shape a project with you.", href: '/lets-talk' },
   ],
   trainingsIntro: 'Our trainings give staff and volunteers practical, creative tools for stress, regulation, and connection. Every session is hands-on, and each one can be shaped to fit your team, setting, and schedule.',
   trainings: [

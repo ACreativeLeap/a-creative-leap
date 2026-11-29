@@ -9,7 +9,7 @@ const { title, line1, image, url, line } = Astro.props;
     <div class="product-copy">
       <h3>{title}</h3>
       <p>{line1}</p>
-      <span class="product-link">{line === 'downloads' ? 'View on Etsy' : 'View on Printify'} <span aria-hidden="true">↗</span></span>
+      {line === 'downloads' && <span class="product-link">View on Etsy <span aria-hidden="true">↗</span></span>}
     </div>
   </a>
 </article>

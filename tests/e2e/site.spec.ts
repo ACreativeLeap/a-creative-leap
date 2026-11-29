@@ -9,21 +9,31 @@ test('home presents services, beliefs and featured episode', async ({ page }) =>
   await expect(page.getByText(home.hero.subhead)).toBeVisible();
   await expect(page.getByText('Certified ACEs Trainer', { exact: true })).toBeVisible();
   await expect(page.locator('#we-believe h3')).toHaveText(home.beliefs.map(belief => belief.name));
-  await expect(page.locator('.collaborators li')).toHaveCount(6);
+  await expect(page.locator('.collaborators li img')).toHaveCount(6);
   await expect(page.getByRole('link', { name: 'Listen' })).toHaveAttribute('href', /youtu\.be\/J_JOy3sgH08/);
   for (const prompt of home.invitation.prompts) await expect(page.getByText(prompt)).toBeVisible();
   await expect(page.getByText(/#WhatWillYouCreate/)).toHaveCount(0);
 });
 
-test('consulting projects expand by keyboard', async ({ page }) => {
+test('consulting stories open by keyboard without moving the project cards', async ({ page }) => {
   await page.goto('/work-with-us');
   await expect(page.locator('h1')).toHaveText('Collaborative Consulting');
   for (const service of consulting.services) await expect(page.getByRole('heading', { name: service.name })).toBeVisible();
-  const projects = page.locator('main details');
+  await expect(page.locator('.services li')).toHaveCount(6);
+  const projects = page.locator('main .project');
   await expect(projects).toHaveCount(4);
-  await expect(page.locator('main details[open]')).toHaveCount(0);
-  await projects.first().locator('summary').press('Enter');
-  await expect(projects.first().getByText('a theory of change', { exact: true })).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  const trigger = projects.first().getByRole('button', { name: /Read the story/ });
+  await trigger.scrollIntoViewIfNeeded();
+  const neighboringCard = projects.nth(1);
+  const before = await neighboringCard.evaluate(el => el.getBoundingClientRect().top + scrollY);
+  await trigger.press('Enter');
+  const story = page.getByRole('dialog');
+  await expect(story.getByText('a theory of change', { exact: true })).toBeVisible();
+  expect(await neighboringCard.evaluate(el => el.getBoundingClientRect().top + scrollY)).toBe(before);
+  await story.getByRole('button', { name: 'Close story' }).press('Escape');
+  await expect(story).toHaveCount(0);
+  await expect(trigger).toBeFocused();
 });
 
 test('biography and choreography publish supplied assets', async ({ page, request }) => {
@@ -43,7 +53,8 @@ test('shop links connect to both storefronts and organization licensing', async 
   await page.goto('/shop');
   await expect(page.locator('#tees h2')).toHaveText('Wear the Message');
   await expect(page.locator('#downloads h2')).toHaveText('Take-Home Tools');
-  await expect(page.locator('#tees article')).toHaveCount(3);
+  await expect(page.locator('#tees article a:has(img)')).toHaveCount(3);
+  await expect(page.getByText('View on Printify')).toHaveCount(0);
   await expect(page.locator('#downloads article')).toHaveCount(2);
   await expect(page.getByRole('link', { name: /Creative Arts Facilitator Kit/ })).toHaveAttribute('href', /etsy\.com\/listing\/4615876585/);
   await expect(page.getByRole('link', { name: /Shop all tees/ })).toHaveAttribute('href', 'https://a-creative-leap.printify.me/');

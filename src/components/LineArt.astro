@@ -13,7 +13,7 @@ interface Props { name: keyof typeof drawings; onGreen?: boolean }
 const { name, onGreen } = Astro.props;
 ---
 <svg class:list={['drawing', { green: onGreen }]} viewBox="0 0 50 50" width="56" height="56" aria-hidden="true" focusable="false">
-  <path data-draw pathLength="1" d={drawings[name]} />
+  <path d={drawings[name]} />
 </svg>
 <style>
   .drawing { display: block; fill: none; color: var(--plum); stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

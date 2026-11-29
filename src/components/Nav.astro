@@ -1,9 +1,8 @@
 ---
-import PaintReveal from './PaintReveal.astro';
 import { site } from '../data/site';
 ---
 <header class="site-header">
-  <a class="logo" href="/" aria-label="A Creative Leap, home"><PaintReveal kind="logo"><img src="/logo-nav.webp" alt="A Creative Leap" width="320" height="172" /></PaintReveal></a>
+  <a class="logo" href="/" aria-label="A Creative Leap, home"><img src="/logo-nav.webp" alt="A Creative Leap" width="320" height="172" /></a>
   <nav aria-label="Main">
     <ul class="links">
       {site.nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}

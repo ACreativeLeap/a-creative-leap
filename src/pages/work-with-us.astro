@@ -2,17 +2,16 @@
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
-import Rings from '../components/Rings.astro';
 import TapedPhoto from '../components/TapedPhoto.astro';
 import LineArt from '../components/LineArt.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Testimonials from '../components/Testimonials.astro';
 import LogoStrip from '../components/LogoStrip.astro';
-import paintSticks from '../assets/photos/paint sticks.jpg';
+import consultingPhoto from '../assets/photos/consulting-workshop.jpg';
 import { consulting } from '../data/consulting';
 const photos = import.meta.glob<ImageMetadata>('../assets/photos/*', { import: 'default', eager: true });
 const projectAlt: Record<string, string> = {
-  'Paws for Youth facilitation.jpg': 'Paws for Youth staff and volunteers collaborating around a table',
+  'Paws for Youth facilitation.jpg': 'Paws for Youth workshop participants discussing ideas next to a wall of sticky notes',
   'AZCASE convening.jpg': 'Afterschool professionals gathered at an AZCASE convening',
   'AZ ACES Resilience Empowerment Project.jpg': 'Participants in the AZ ACEs Resilience Empowerment Project',
 };
@@ -27,8 +26,7 @@ const projectAlt: Record<string, string> = {
           <Button href="/lets-talk" variant="primary">Let's Talk</Button>
         </div>
         <div class="work-photo">
-          <div class="work-rings" data-reveal><Rings corner="tr" size="100%" /></div>
-          <TapedPhoto src={paintSticks} alt="Bright paint sticks laid out for a creative activity" tilt={3} tape="purple" />
+          <TapedPhoto src={consultingPhoto} alt="Workshop participants mapping ideas with colored notes on a whiteboard" tilt={3} tape="purple" />
         </div>
       </div>
     </Section>
@@ -37,9 +35,9 @@ const projectAlt: Record<string, string> = {
   <Section>
     <h2>Services</h2>
     <ol class="services">
-      {consulting.services.map(({ name, description }, i) => <li>
+      {consulting.services.map(({ name, description, href }, i) => <li>
         <span class="number" aria-hidden="true">{i + 1}</span>
-        <div><h3>{name}</h3><p>{description}</p></div>
+        <div><h3>{name}</h3><p>{description}</p>{href && <a href={href}>Tell us about your project <span aria-hidden="true">→</span></a>}</div>
       </li>)}
     </ol>
   </Section>
@@ -56,7 +54,7 @@ const projectAlt: Record<string, string> = {
       </li>)}
     </ol>
     <div class="formats">
-      <div data-reveal><LineArt name="brain" onGreen /></div>
+      <div><LineArt name="brain" onGreen /></div>
       <div><strong>Training formats</strong><p>{consulting.formats}</p></div>
     </div>
     <p>{consulting.customLine}</p>
@@ -64,7 +62,7 @@ const projectAlt: Record<string, string> = {
 
   <Section tone="warm">
     <h2>Sample work</h2>
-    <div class="projects">{consulting.projects.map(project => <ProjectCard {...project} photo={project.photo ? photos[`../assets/photos/${project.photo}`] : undefined} photoAlt={project.photo ? projectAlt[project.photo] : undefined} />)}</div>
+    <div class="projects">{consulting.projects.map((project, index) => <ProjectCard {...project} id={`project-story-${index + 1}`} crop={project.photo === 'Paws for Youth facilitation.jpg' ? '50% 22%' : undefined} contain={project.org === 'Desert Foothills Library'} photo={project.photo ? photos[`../assets/photos/${project.photo}`] : undefined} photoAlt={project.photo ? projectAlt[project.photo] : undefined} />)}</div>
   </Section>
   <Section>
     <h2>Collaborators</h2>
@@ -80,10 +78,10 @@ const projectAlt: Record<string, string> = {
 <style>
   .work-photo { position: relative; width: min(100%, 28rem); margin-inline: auto; }
   .work-photo :global(img) { aspect-ratio: 1.65; object-fit: cover; }
-  .work-rings { position: absolute; top: -.8rem; right: -.6rem; width: 7.5rem; aspect-ratio: 1; }
   .services, .trainings { padding: 0; list-style: none; display: grid; gap: .9rem; margin: 1.5rem 0 0; }
   .services li { display: flex; align-items: flex-start; gap: .9rem; padding: 1.15rem; border-radius: var(--radius); background: var(--warm-gray); }
   .services p, .formats p { margin: 0; }
+  .services a { display: inline-block; margin-top: .4rem; font-weight: 700; }
   .number { flex: 0 0 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; background: var(--plum); color: var(--white); font: 500 1.1rem var(--font-eyebrow); }
   .trainings li { border: 1px solid #67457270; background: #fffafc; padding: 1.2rem; border-radius: var(--radius); }
   .trainings p { margin: .65rem 0 0; }

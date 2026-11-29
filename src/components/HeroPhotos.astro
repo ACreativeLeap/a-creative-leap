@@ -1,0 +1,89 @@
+---
+import PaintReveal from './PaintReveal.astro';
+import dance from '../assets/photos/hero-dance.jpg';
+import heart from '../assets/photos/hero-heart.jpg';
+import portrait from '../assets/photos/hero-jessica.jpg';
+
+const photos = [
+  { src: dance, alt: 'Color of Dance, Jessica Flowers’s painting of a dancer in motion', position: '50% 10%', start: '46%' },
+  { src: heart, alt: 'Two hands cupping a heart-shaped stone against a painted background', position: '58% 44%', start: '30%' },
+  { src: portrait, alt: 'Jessica Flowers smiling in a garden', position: '58% 31%', start: '30%' },
+];
+---
+<div class="hero-media" id="hero-photos" aria-hidden="true" title="Click to pause or resume the photos">
+  {photos.map(({ src, alt, position, start }, index) => (
+    <div class="hero-slide" data-current={index === 0 ? '' : undefined} style={{ '--crop': position, '--image-start': start }}>
+      <PaintReveal src={src} alt={alt} priority={index === 0} />
+    </div>
+  ))}
+</div>
+
+<script>
+  // ponytail: one timer loop; a slide paints in over the current one, then becomes current.
+  const HOLD_MS = 10000;
+  const root = document.documentElement;
+  const media = document.querySelector<HTMLElement>('#hero-photos');
+  const slides = Array.from(media?.querySelectorAll<HTMLElement>('.hero-slide') ?? []);
+  let index = 0;
+  let paused = false;
+  let timer = 0;
+
+  async function paint(slide: HTMLElement) {
+    const image = slide.querySelector<HTMLElement>('.paint-image')!;
+    await slide.querySelector('img')?.decode().catch(() => {});
+    const strokes = Array.from(slide.querySelectorAll<SVGPathElement>('[data-brush]'));
+    image.classList.add('paint-active');
+    slide.setAttribute('data-next', '');
+    root.classList.remove('hero-pending');
+    const animations = strokes.map(path => path.animate(
+      [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+      {
+        duration: 1100,
+        delay: Number(path.dataset.brush) * 300 + Number(path.dataset.lead ?? 0),
+        easing: 'cubic-bezier(.35,.55,.3,1)',
+        fill: 'both',
+      },
+    ));
+    await Promise.allSettled(animations.map(animation => animation.finished));
+    for (const current of slides) current.removeAttribute('data-current');
+    slide.removeAttribute('data-next');
+    slide.setAttribute('data-current', '');
+    image.classList.remove('paint-active');
+    image.dataset.painted = '';
+    for (const animation of animations) animation.cancel();
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (paused || slides.length < 2) return;
+    timer = window.setTimeout(async () => {
+      if (document.hidden) return schedule();
+      index = (index + 1) % slides.length;
+      await paint(slides[index]);
+      schedule();
+    }, HOLD_MS);
+  }
+
+  if (media && slides.length) {
+    paint(slides[0]).then(schedule);
+    media.addEventListener('click', () => {
+      paused = !paused;
+      media.toggleAttribute('data-paused', paused);
+      schedule();
+    });
+  }
+</script>
+
+<style>
+  .hero-media, .hero-slide { position: absolute; inset: 0; }
+  .hero-media { cursor: pointer; }
+  .hero-slide { opacity: 0; }
+  .hero-slide[data-current] { opacity: 1; z-index: 1; }
+  .hero-slide[data-next] { opacity: 1; z-index: 2; }
+  :global(.hero-pending) .hero-slide { opacity: 0; }
+  .hero-slide :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--crop); }
+  @media (min-width: 48rem) {
+    .hero-slide { inset-inline-start: var(--image-start); }
+    .hero-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #2c1a2b, transparent 26%); pointer-events: none; }
+  }
+</style>

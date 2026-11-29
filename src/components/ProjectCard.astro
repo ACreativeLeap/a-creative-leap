@@ -1,37 +1,53 @@
 ---
-import PaintReveal from './PaintReveal.astro';
+import { Image } from 'astro:assets';
 import LineArt from './LineArt.astro';
-interface Props { org: string; summary: string; story: string; photo?: ImageMetadata; photoAlt?: string }
-const { org, summary, story, photo, photoAlt } = Astro.props;
+
+interface Props {
+  id: string;
+  org: string;
+  summary: string;
+  story: string;
+  photo?: ImageMetadata;
+  photoAlt?: string;
+  crop?: string;
+  contain?: boolean;
+}
+const { id, org, summary, story, photo, photoAlt, crop = 'center', contain } = Astro.props;
 ---
-<details class="project">
-  <summary>
-    {photo && photoAlt ? <div class="project-photo"><PaintReveal src={photo} alt={photoAlt} width={640} /></div> : <div class="illustration"><LineArt name="spark" /></div>}
-    <div class="summary-copy">
-      <strong>{org}</strong>
-      <span>{summary}</span>
-      <span class="toggle">Read the story <span aria-hidden="true"></span></span>
-    </div>
-  </summary>
-  <div class="story">
+<article class="project">
+  {photo && photoAlt
+    ? <div class:list={['project-photo', { contain }]} style={{ '--crop': crop }}><Image src={photo} alt={photoAlt} width={640} format="webp" /></div>
+    : <div class="illustration"><LineArt name="spark" /></div>}
+  <div class="summary-copy">
+    <h3>{org}</h3>
+    <p>{summary}</p>
+    <button class="story-link" type="button" popovertarget={id} aria-label={`Read the story: ${org}`}>Read the story <span aria-hidden="true">↗</span></button>
+  </div>
+  <div id={id} class="story" popover="auto" role="dialog" aria-labelledby={`${id}-title`}>
+    <header>
+      <h2 id={`${id}-title`}>{org}</h2>
+      <button class="close" type="button" autofocus popovertarget={id} popovertargetaction="hide" aria-label="Close story">×</button>
+    </header>
     {story.split('\n\n').map(paragraph => /^1\. /.test(paragraph)
       ? <ol>{paragraph.split('\n').map(item => <li>{item.replace(/^\d+\. /, '')}</li>)}</ol>
       : <p>{paragraph}</p>)}
   </div>
-</details>
+</article>
 <style>
   .project { min-width: 0; background: var(--white); border: 1px solid #67457237; border-radius: var(--radius); }
-  summary { display: block; cursor: pointer; list-style: none; border-radius: inherit; }
-  summary::-webkit-details-marker { display: none; }
-  .project-photo :global(img), .illustration { width: 100%; aspect-ratio: 2; object-fit: cover; display: block; border-radius: var(--radius) var(--radius) 0 0; }
+  .project-photo :global(img), .illustration { width: 100%; aspect-ratio: 2; object-fit: cover; object-position: var(--crop); display: block; border-radius: var(--radius) var(--radius) 0 0; }
+  .contain :global(img) { object-fit: contain; background: var(--warm-gray); }
   .illustration { display: grid; place-items: center; background: radial-gradient(ellipse at center, #fff7, transparent), var(--plum-tint); }
   .illustration :global(svg) { width: 5rem; height: 5rem; }
-  .summary-copy { display: grid; gap: .6rem; padding: 1.2rem; }
-  strong { color: var(--plum); font-family: var(--font-title); font-weight: 400; font-size: 1.65rem; line-height: 1.03; }
-  .toggle { color: var(--steel-blue); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
-  .toggle span::after { content: '+'; display: inline-block; margin-left: .2rem; }
-  [open] .toggle span::after { content: '−'; }
-  .story { padding: 0 1.2rem 1.2rem; }
-  .story p:first-child { margin-top: 0; }
+  .summary-copy { display: grid; gap: .55rem; padding: 1.2rem; }
+  h3 { color: var(--plum); font: 400 1.65rem/1.03 var(--font-title); }
+  .summary-copy p, h3 { margin: 0; }
+  button { font: inherit; color: var(--steel-blue); cursor: pointer; }
+  .story-link { justify-self: start; border: 0; background: transparent; padding: .35rem 0; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; text-align: left; }
+  .story { position: fixed; inset: 0; width: min(40rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; padding: clamp(1.2rem, 4vw, 2.2rem); color: var(--charcoal); background: var(--white); border: 1px solid #67457237; border-radius: var(--radius); box-shadow: 0 .75rem 3rem #22152540; }
+  .story::backdrop { background: #241522a8; }
+  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .close { flex: 0 0 2.75rem; height: 2.75rem; border: 1px solid var(--soft-purple); background: white; border-radius: 50%; font-size: 1.7rem; line-height: 1; }
+  .story p:last-child { margin-bottom: 0; }
   ol { padding-left: 1.5rem; }
 </style>

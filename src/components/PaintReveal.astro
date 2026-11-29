@@ -2,35 +2,46 @@
 import { Image } from 'astro:assets';
 import { randomUUID } from 'node:crypto';
 
-interface Props {
-  src?: ImageMetadata;
-  alt?: string;
-  priority?: boolean;
-  kind?: 'hero' | 'logo' | 'scroll';
-  width?: number;
-}
-const { src, alt = '', priority, kind = 'scroll', width = 1120 } = Astro.props;
+interface Props { src: ImageMetadata; alt: string; priority?: boolean }
+const { src, alt, priority = false } = Astro.props;
 const id = `brush-${randomUUID()}`;
+const width = Math.min(src.width, 2400);
 const strokes = [
-  'M-.15 .08 Q.31 -.02 .55 .06 T1.15 .06',
-  'M1.15 .24 Q.74 .33 .51 .27 T-.15 .25',
-  'M-.15 .49 Q.27 .41 .52 .47 T1.15 .47',
-  'M1.15 .65 Q.79 .74 .53 .69 T-.15 .68',
-  'M-.15 .91 Q.3 .84 .57 .91 T1.15 .89',
+  'M-.25 .13 C.02 .19 .14 .015 .43 .08 S.91 .015 1.25 .11',
+  'M1.25 .27 C1.04 .24 .83 .37 .62 .28 S.21 .32 -.25 .25',
+  'M-.25 .42 C.04 .53 .27 .42 .48 .47 S.93 .55 1.25 .45',
+  'M1.25 .69 C.96 .62 .81 .78 .60 .7 S.22 .61 -.25 .71',
+  'M-.25 .89 C.08 .95 .25 .84 .51 .91 S.95 .85 1.25 .93',
+];
+const bristles = [
+  { y: -.157, x: -.024, width: .009, opacity: .29 },
+  { y: -.139, x: .027, width: .016, opacity: .58 },
+  { y: -.121, x: -.014, width: .024, opacity: .76 },
+  { y: .128, x: .031, width: .025, opacity: .72 },
+  { y: .148, x: -.019, width: .014, opacity: .56 },
+  { y: .168, x: .021, width: .009, opacity: .28 },
 ];
 ---
-<div class="paint-image" data-paint={kind} style={{ '--brush-mask': `url(#${id})` }}>
-  {src ? <Image src={src} alt={alt} width={Math.min(width, src.width)} widths={[320, 480, 640, 820, 1120].filter(candidate => candidate < Math.min(width, src.width))} sizes="(max-width: 760px) 94vw, 48vw" format="webp" priority={priority} /> : <slot />}
+<div class="paint-image" data-paint="hero" style={{ '--brush-mask': `url(#${id})` }}>
+  <Image src={src} alt={alt} width={width} widths={[480, 760, 1120, 1440, 1800, 2160].filter(candidate => candidate < width)}
+    sizes="(max-width: 767px) 100vw, 75vw" format="webp" priority={priority} loading="eager" fetchpriority={priority ? 'high' : 'low'} />
   <svg width="0" height="0" class="mask-defs" aria-hidden="true" focusable="false">
     <defs>
       <mask id={id} maskContentUnits="objectBoundingBox">
-        {strokes.map(d => <path d={d} pathLength="1" data-brush fill="none" stroke="white" stroke-width=".31" />)}
+        {strokes.map((d, band) => <g fill="none" stroke="white" stroke-linecap="round">
+          {bristles.map(({ x, y, width, opacity }, index) =>
+            <path d={d} transform={`translate(${band % 2 ? -x : x} ${y})`} pathLength="1"
+              stroke-width={width} stroke-opacity={opacity} data-brush={band} data-lead={index * 21} />)}
+          <path d={d} pathLength="1" stroke-width={band % 2 ? '.29' : '.30'} data-brush={band} data-lead="80" />
+        </g>)}
       </mask>
     </defs>
   </svg>
 </div>
+
 <style>
   .mask-defs { position: absolute; pointer-events: none; }
-  .paint-image { position: relative; }
-  .paint-image :global(img) { display: block; width: 100%; height: auto; }
+  .paint-image { position: relative; height: 100%; }
+  .paint-image.paint-active { mask: var(--brush-mask); }
+  [data-brush] { stroke-dasharray: 1; stroke-dashoffset: 1; }
 </style>

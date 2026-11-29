@@ -9,7 +9,7 @@ export const site = {
   tagline: 'Creative, responsive approaches to support individuals and organizations.',
   credentials: ['Certified ACEs Trainer', 'Certified Healing Centered Engagement Practitioner', '20+ years with youth-serving and arts nonprofits'],
   nav: [
-    { label: 'We Believe', href: '/#we-believe' },
+    { label: 'About Us', href: '/meet-jessica' },
     { label: 'Work With Us', href: '/work-with-us' },
     { label: 'Shop', href: '/shop' },
   ],

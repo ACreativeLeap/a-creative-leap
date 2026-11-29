@@ -2,9 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
-import PaintReveal from '../components/PaintReveal.astro';
+import HeroPhotos from '../components/HeroPhotos.astro';
 import TapedPhoto from '../components/TapedPhoto.astro';
-import Rings from '../components/Rings.astro';
 import Swash from '../components/Swash.astro';
 import BeliefCard from '../components/BeliefCard.astro';
 import OfferCard from '../components/OfferCard.astro';
@@ -12,34 +11,23 @@ import LogoStrip from '../components/LogoStrip.astro';
 import Testimonials from '../components/Testimonials.astro';
 import PodcastCards from '../components/PodcastCards.astro';
 import LineArt from '../components/LineArt.astro';
-import hero from '../assets/photos/Sticky Notes Jessica.jpg';
 import workshopArt from '../assets/photos/workshop art (20250712_131220).jpg';
 import workshopSupplies from '../assets/photos/art supplies basket (20250712_092606).jpg';
 import { home } from '../data/home';
 import { site } from '../data/site';
 ---
 <Base title="A Creative Leap | Creative Consulting and Training" description={home.hero.subhead}>
-  <div class="hero">
-    <Section>
-      <div class="split hero-layout">
-        <div>
-          <h1><span>{home.hero.headline}<Swash color="green" side="left" /></span> <small>{home.hero.headlineAccent}</small></h1>
-          <p class="lede">{home.hero.subhead}</p>
-          <div class="actions">
-            <Button href="/work-with-us" variant="primary">Work With Us</Button>
-            <Button href="/shop" variant="secondary">Visit the Shop</Button>
-          </div>
-        </div>
-        <div class="hero-art">
-          <div class="hero-rings" data-reveal><Rings corner="tr" size="100%" /></div>
-          <div class="hero-photo">
-            <PaintReveal src={hero} alt="Jessica Flowers playfully covered in colorful sticky notes" priority kind="hero" />
-          </div>
-        </div>
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-content">
+      <h1 id="home-title"><span>{home.hero.headline}<Swash color="green" side="left" /></span> <small>{home.hero.headlineAccent}</small></h1>
+      <p class="lede">{home.hero.subhead}</p>
+      <div class="actions">
+        <Button href="/work-with-us" variant="primary">Work With Us</Button>
+        <Button href="/shop" variant="secondary">Visit the Shop</Button>
       </div>
-      <a class="scroll-cue" href="#we-believe"><span aria-hidden="true">↓</span> We Believe</a>
-    </Section>
-  </div>
+    </div>
+    <HeroPhotos />
+  </section>
   <div class="credentials">
     <ul>{site.credentials.map(credential => <li>{credential}</li>)}</ul>
   </div>
@@ -73,12 +61,12 @@ import { site } from '../data/site';
   <Section tone="plum" torn="both">
     <div class="split invitation">
       <div>
-        <div class="invitation-doodle" data-reveal><LineArt name="spark" /></div>
+        <div class="invitation-doodle"><LineArt name="spark" /></div>
         <h2>{home.invitation.heading}</h2>
         <ul>{home.invitation.prompts.map(prompt => <li>{prompt}</li>)}</ul>
         {site.instagram && <p>{home.invitation.share} Sharing is optional.</p>}
       </div>
-      <TapedPhoto src={workshopArt} alt="Colorful artworks made by workshop participants" tilt={3} />
+      <TapedPhoto src={workshopArt} alt="Colorful artworks made by workshop participants" tilt={3} turnLeft />
     </div>
   </Section>
 
@@ -91,18 +79,16 @@ import { site } from '../data/site';
 </Base>
 
 <style>
-  .hero { background: radial-gradient(ellipse at 86% 28%, #f3e6efa3, transparent 50%), #fffdfb; }
-  .hero :global(.tone-white) { background: transparent; padding-block: clamp(2rem, 4.8vw, 4rem); }
-  .hero-layout { gap: clamp(1.5rem, 5vw, 4rem); }
-  h1 { font-size: clamp(2.85rem, 6.1vw, 5.75rem); line-height: .97; letter-spacing: -.024em; }
-  h1 span { position: relative; display: inline-block; isolation: isolate; max-width: 11ch; }
-  h1 small { display: block; max-width: 18ch; margin-top: .55em; color: var(--steel-blue); font-size: .58em; line-height: 1.04; letter-spacing: 0; }
-  .hero-art { position: relative; margin: .85rem .9rem .4rem .2rem; }
-  .hero-photo { position: relative; z-index: 1; background: #faf5e9; padding: .55rem; outline: 1px solid #821b601e; border-radius: .3rem 1.3rem .35rem .4rem; transform: rotate(2deg); box-shadow: .25rem .55rem .85rem #6745722f; }
-  .hero-photo :global(img) { aspect-ratio: 5 / 4; object-fit: cover; object-position: center 47%; border-radius: .1rem .9rem .15rem .15rem; }
-  .hero-rings { position: absolute; top: -2rem; right: -1.4rem; width: clamp(7rem, 18vw, 13rem); aspect-ratio: 1; }
-  .scroll-cue { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.6rem; font-weight: 700; }
-  .scroll-cue span { font-size: 1.25em; text-decoration: none; }
+  .hero { position: relative; isolation: isolate; min-height: clamp(36rem, 73svh, 53rem); display: grid; align-items: center; background: #2c1a2b; color: white; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, #241522f5 2%, #241522e6 28%, #241522a8 52%, #24152226 85%); pointer-events: none; }
+  .hero-content { position: relative; z-index: 2; width: min(calc(100% - 2 * var(--gutter)), var(--max)); margin-inline: auto; padding-block: clamp(3rem, 8vh, 6rem); }
+  .hero h1 { color: white; max-width: 12ch; font-size: clamp(2.8rem, 6.3vw, 6rem); line-height: .97; letter-spacing: -.023em; }
+  .hero h1 span { position: relative; display: inline-block; isolation: isolate; }
+  .hero h1 small { display: block; max-width: 21ch; margin-top: .62em; color: #e8f7cf; font-size: .55em; line-height: 1.02; letter-spacing: 0; }
+  .hero .lede { max-width: 42ch; margin-bottom: 1.5rem; }
+  .hero .actions :global(.btn-secondary) { color: white; border-color: white; background: #24152270; }
+  .hero .actions :global(.btn-secondary:hover) { background: white; color: var(--plum); }
+  .hero :global(a:focus-visible) { outline-color: var(--light-green); }
   .credentials { background: var(--warm-gray); padding: .95rem var(--gutter); border-block: 1px solid #6745721c; }
   .credentials ul { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: 1.75rem; row-gap: .45rem; list-style: none; padding: 0; margin: 0; text-align: center; font: 500 1rem/1.4 var(--font-eyebrow); color: var(--steel-blue); }
   .beliefs, .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
@@ -116,8 +102,10 @@ import { site } from '../data/site';
   .closing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
   .closing p { margin: 0; max-width: 60ch; }
   @media (max-width: 47.99rem) {
-    h1 span { max-width: none; }
-    h1 small { max-width: 23ch; }
+    .hero::after { background: linear-gradient(0deg, #241522f5 5%, #241522e0 47%, #24152258 76%, #24152219 100%); }
+    .hero-content { align-self: end; padding-top: clamp(9rem, 30svh, 13rem); }
+    .hero h1 { max-width: 14ch; }
+    .hero h1 small { max-width: 23ch; }
     .hero .actions :global(.btn) { padding-inline: .95rem; }
   }
   @media (min-width: 65rem) { .beliefs { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
