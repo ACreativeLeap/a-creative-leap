@@ -1,0 +1,9 @@
+---
+interface Props { label: string; note?: string }
+const { label, note } = Astro.props;
+---
+{!import.meta.env.PROD && (
+  <div style="border:2px dashed #674572;padding:1rem;margin:1rem 0;color:#2e2e2e;background:#f3e6ef">
+    Placeholder: {label}{note && <> &mdash; {note}</>}
+  </div>
+)}
