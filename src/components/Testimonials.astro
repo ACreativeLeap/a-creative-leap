@@ -1,0 +1,22 @@
+---
+import { proof } from '../data/proof';
+import Placeholder from './Placeholder.astro';
+interface Props { limit?: number }
+const { limit = proof.testimonials.length } = Astro.props;
+const quotes = proof.testimonials.slice(0, limit);
+---
+{quotes.length ? (
+  <div class="quotes">
+    <h2>In their words</h2>
+    {quotes.map(({ quote, name, title, org }) => <figure>
+      <blockquote>{quote}</blockquote>
+      <figcaption>{[name, title, org].filter(Boolean).join(' · ')}</figcaption>
+    </figure>)}
+  </div>
+) : <Placeholder label="Testimonials" note="Jessica sending" />}
+<style>
+  .quotes { margin-top: 2rem; }
+  figure { margin: 1rem 0; max-width: 64ch; padding: 1.2rem 1.5rem; background: var(--plum-tint); border-radius: var(--radius); }
+  blockquote { margin: 0 0 .75rem; font-size: 1.2rem; }
+  figcaption { color: var(--steel-blue); font-weight: 700; }
+</style>

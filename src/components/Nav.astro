@@ -1,8 +1,9 @@
 ---
+import PaintReveal from './PaintReveal.astro';
 import { site } from '../data/site';
 ---
 <header class="site-header">
-  <a class="logo" href="/" aria-label="A Creative Leap, home"><img src="/logo.png" alt="" width="56" height="56" /></a>
+  <a class="logo" href="/" aria-label="A Creative Leap, home"><PaintReveal kind="logo"><img src="/logo-nav.webp" alt="A Creative Leap" width="320" height="172" /></PaintReveal></a>
   <nav aria-label="Main">
     <ul class="links">
       {site.nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
@@ -17,6 +18,20 @@ import { site } from '../data/site';
   </nav>
 </header>
 
+<script>
+  document.querySelectorAll<HTMLDetailsElement>(".site-header details").forEach(menu => {
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.open = false; }));
+    menu.addEventListener('focusout', event => {
+      if (!menu.contains(event.relatedTarget as Node | null)) menu.open = false;
+    });
+    menu.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+  });
+</script>
+
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 50;
@@ -25,10 +40,11 @@ import { site } from '../data/site';
     background: var(--white);
     box-shadow: 0 1px 0 rgba(46, 46, 46, 0.12);
   }
-  .logo img { display: block; }
+  .logo { display: block; flex: 0 0 auto; width: clamp(6.25rem, 12vw, 9rem); }
+  .logo :global(img) { display: block; }
   nav { display: flex; align-items: center; gap: 0.75rem; }
   summary {
-    list-style: none; cursor: pointer; padding: 0.55rem 0.9rem;
+    list-style: none; cursor: pointer; min-height: 2.75rem; display: grid; place-items: center; padding: .55rem .9rem;
     font: 700 0.95rem/1.2 var(--font-body); color: var(--plum);
     border: 2px solid var(--plum); border-radius: var(--radius-pill);
   }
@@ -40,7 +56,7 @@ import { site } from '../data/site';
     background: var(--white); box-shadow: 0 8px 16px rgba(46, 46, 46, 0.12);
   }
   ul a { display: block; padding: 0.6rem 0; color: var(--plum); font-weight: 700; text-decoration: none; }
-  .talk { padding: 0.55rem 1.1rem; font-size: 0.95rem; }
+  .talk { display: inline-flex; align-items: center; min-height: 2.75rem; white-space: nowrap; padding: .55rem 1.1rem; font-size: .95rem; }
 
   @media (min-width: 48rem) {
     .site-header { padding-inline: 2rem; }

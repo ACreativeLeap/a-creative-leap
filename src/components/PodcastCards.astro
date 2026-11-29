@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import Button from './Button.astro';
+import { proof } from '../data/proof';
+const { podcasts } = proof;
+const covers = import.meta.glob<ImageMetadata>('../assets/podcast/*', { import: 'default', eager: true });
+---
+{podcasts.length > 0 && <div class="podcasts">
+  <ul class:list={['episodes', { carousel: podcasts.length > 1 }]}>
+    {podcasts.map(episode => <li>
+      {covers[`../assets/podcast/${episode.cover}`] && <Image src={covers[`../assets/podcast/${episode.cover}`]} alt={`${episode.show} podcast cover`} width={320} format="webp" />}
+      <div>
+        <p class="episode">{episode.episode}</p>
+        <h3>{episode.show}</h3>
+        <p>{episode.description ?? episode.summary}</p>
+        <Button href={episode.url} variant="secondary" newTab>Listen</Button>
+      </div>
+    </li>)}
+  </ul>
+  {podcasts.length > 1 && <div class="episode-controls" hidden>
+    <button type="button" aria-label="Previous episode">←</button>
+    <button type="button" aria-label="Next episode">→</button>
+  </div>}
+</div>}
+<script>
+  for (const carousel of document.querySelectorAll<HTMLElement>('.podcasts')) {
+    const row = carousel.querySelector<HTMLElement>('.carousel');
+    const controls = carousel.querySelector<HTMLElement>('.episode-controls');
+    if (!row || !controls) continue;
+    const [previous, next] = controls.querySelectorAll<HTMLButtonElement>('button');
+    const update = () => {
+      previous.disabled = row.scrollLeft <= 1;
+      next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+    };
+    const advance = (direction: number) => {
+      const newPosition = row.scrollLeft + direction * row.clientWidth;
+      const cards = Array.from(row.children) as HTMLElement[];
+      const card = cards.reduce((nearest, current) => Math.abs(current.offsetLeft - newPosition) < Math.abs(nearest.offsetLeft - newPosition) ? current : nearest);
+      row.scrollTo({ left: card.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    };
+    previous.addEventListener('click', () => advance(-1));
+    next.addEventListener('click', () => advance(1));
+    row.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(row);
+    controls.hidden = false;
+    update();
+  }
+</script>
+<style>
+  .episodes { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); align-items: center; padding: clamp(1.2rem, 4vw, 2rem); background: var(--warm-gray); border-radius: var(--radius); }
+  img { border-radius: .35rem; width: min(100%, 14rem); }
+  .episode { margin: 0 0 .4rem; color: var(--steel-blue); font: 500 1rem var(--font-eyebrow); }
+  .carousel { display: flex; gap: 1rem; overflow-x: auto; position: relative; scroll-snap-type: x mandatory; }
+  .carousel li { flex: 0 0 100%; scroll-snap-align: start; }
+  .episode-controls:not([hidden]) { display: flex; gap: .7rem; margin-block: 1rem; }
+  button { width: 3rem; height: 3rem; border: 1px solid var(--steel-blue); border-radius: 50%; color: var(--steel-blue); background: white; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: default; }
+  @media (min-width: 42rem) { li { grid-template-columns: clamp(9rem, 22vw, 14rem) minmax(0, 1fr); } }
+</style>

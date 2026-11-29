@@ -47,3 +47,19 @@ test('footer', async ({ page }) => {
   await expect(footer.locator('a[href="/meet-jessica"]')).toBeVisible();
   await expect(footer.locator('a[href="/choreography"]')).toBeVisible();
 });
+
+test('missing URLs return the custom 404', async ({ page }) => {
+  const result = await page.goto('/this-page-does-not-exist');
+  expect(result?.status()).toBe(404);
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+});
+
+test('mobile menu closes when focus leaves it', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone');
+  await page.goto('/');
+  const menu = page.locator('header details');
+  await menu.locator('summary').press('Enter');
+  await menu.getByRole('link', { name: 'Shop' }).press('Tab');
+  await expect(page.locator('header').getByRole('link', { name: "Let's Talk" })).toBeFocused();
+  await expect(menu).not.toHaveAttribute('open', '');
+});

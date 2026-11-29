@@ -1,32 +1,52 @@
 ---
 import '../styles/global.css';
+import titleFont from '@fontsource/caveat-brush/files/caveat-brush-latin-400-normal.woff2?url';
+import bodyFont from '@fontsource/nunito-sans/files/nunito-sans-latin-400-normal.woff2?url';
+import boldFont from '@fontsource/nunito-sans/files/nunito-sans-latin-700-normal.woff2?url';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { title: string; description: string; ogImage?: string }
-const { title, description, ogImage = '/logo.png' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+interface Props { title: string; description: string; ogImage?: string; canonicalPath?: string; noindex?: boolean }
+const { title, description, ogImage = '/og.jpg', canonicalPath = Astro.url.pathname, noindex } = Astro.props;
+const canonical = new URL(canonicalPath, Astro.site);
 const image = new URL(ogImage, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
   <head>
+    <script is:inline>
+      if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        try {
+          if (!sessionStorage.getItem("acl-painted")) {
+            document.documentElement.classList.add("paint-ready");
+            setTimeout(() => document.documentElement.classList.remove("paint-ready"), 1500);
+          }
+        } catch {}
+      }
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {[titleFont, bodyFont, boldFont].map(href => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous" />)}
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <Nav />
     <main id="main"><slot /></main>
     <Footer />
+    <script>
+      import "../scripts/reveal";
+      import "../scripts/cursor";
+    </script>
   </body>
 </html>

@@ -1,9 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import ProductCard from '../components/ProductCard.astro';
 import Section from '../components/Section.astro';
+import LineArt from '../components/LineArt.astro';
+import { shop } from '../data/shop';
+import { site } from '../data/site';
+const images = import.meta.glob<ImageMetadata>('../assets/products/*', { eager: true, import: 'default' });
 ---
-<Base title="Shop | A Creative Leap" description="Creative, responsive approaches to support individuals and organizations.">
-  <Section>
+<Base title="Shop | A Creative Leap" description="Find trauma-informed tees and practical creative resources for classrooms, programs and teams.">
+  <Section tone="warm">
     <h1>Shop</h1>
+    <div class="actions shop-nav">
+      <a href="#tees">Trauma-Informed Tees</a>
+      <a href="#downloads">Digital Downloads</a>
+    </div>
+  </Section>
+  <Section id="tees">
+    <h2>{shop.tees.headline}</h2>
+    <p class="lede">{shop.tees.copy}</p>
+    <div class="products">
+      {shop.products.filter(product => product.line === 'tees').map(product => <ProductCard {...product} image={images[`../assets/products/${product.image}`]} />)}
+    </div>
+    <Button href={site.printify} variant="primary" newTab>Shop all tees <span aria-hidden="true">↗</span></Button>
+  </Section>
+  <Section id="downloads" tone="tint">
+    <h2>{shop.downloads.headline}</h2>
+    <p class="lede">{shop.downloads.copy}</p>
+    <div class="products">
+      {shop.products.filter(product => product.line === 'downloads').map(product => <ProductCard {...product} image={images[`../assets/products/${product.image}`]} />)}
+    </div>
+    <Button href={site.etsy} variant="primary" newTab>Browse downloads on Etsy <span aria-hidden="true">↗</span></Button>
+    <p class="license"><LineArt name="arrow" /><a href="/lets-talk?topic=license">{shop.licenseLine}</a></p>
   </Section>
 </Base>
+<style>
+  .shop-nav { gap: .55rem 1.5rem; font-weight: 700; }
+  .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.15rem; margin-block: 1.5rem; }
+  .products > :only-child { max-width: 26rem; }
+  .license { margin: 2rem 0 0; display: flex; align-items: center; gap: .8rem; font-weight: 700; }
+  .license :global(svg) { flex: 0 0 2.25rem; width: 2.25rem; height: 2.25rem; }
+</style>

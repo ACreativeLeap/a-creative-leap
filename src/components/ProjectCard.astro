@@ -1,0 +1,37 @@
+---
+import PaintReveal from './PaintReveal.astro';
+import LineArt from './LineArt.astro';
+interface Props { org: string; summary: string; story: string; photo?: ImageMetadata; photoAlt?: string }
+const { org, summary, story, photo, photoAlt } = Astro.props;
+---
+<details class="project">
+  <summary>
+    {photo && photoAlt ? <div class="project-photo"><PaintReveal src={photo} alt={photoAlt} width={640} /></div> : <div class="illustration"><LineArt name="spark" /></div>}
+    <div class="summary-copy">
+      <strong>{org}</strong>
+      <span>{summary}</span>
+      <span class="toggle">Read the story <span aria-hidden="true"></span></span>
+    </div>
+  </summary>
+  <div class="story">
+    {story.split('\n\n').map(paragraph => /^1\. /.test(paragraph)
+      ? <ol>{paragraph.split('\n').map(item => <li>{item.replace(/^\d+\. /, '')}</li>)}</ol>
+      : <p>{paragraph}</p>)}
+  </div>
+</details>
+<style>
+  .project { min-width: 0; background: var(--white); border: 1px solid #67457237; border-radius: var(--radius); }
+  summary { display: block; cursor: pointer; list-style: none; border-radius: inherit; }
+  summary::-webkit-details-marker { display: none; }
+  .project-photo :global(img), .illustration { width: 100%; aspect-ratio: 2; object-fit: cover; display: block; border-radius: var(--radius) var(--radius) 0 0; }
+  .illustration { display: grid; place-items: center; background: radial-gradient(ellipse at center, #fff7, transparent), var(--plum-tint); }
+  .illustration :global(svg) { width: 5rem; height: 5rem; }
+  .summary-copy { display: grid; gap: .6rem; padding: 1.2rem; }
+  strong { color: var(--plum); font-family: var(--font-title); font-weight: 400; font-size: 1.65rem; line-height: 1.03; }
+  .toggle { color: var(--steel-blue); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+  .toggle span::after { content: '+'; display: inline-block; margin-left: .2rem; }
+  [open] .toggle span::after { content: '−'; }
+  .story { padding: 0 1.2rem 1.2rem; }
+  .story p:first-child { margin-top: 0; }
+  ol { padding-left: 1.5rem; }
+</style>

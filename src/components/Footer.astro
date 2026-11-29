@@ -1,10 +1,11 @@
 ---
+import Placeholder from './Placeholder.astro';
 import { site } from '../data/site';
 ---
 <footer class="site-footer">
   <div class="cols">
     <div>
-      <img src="/logo-white-wordmark.png" alt="A Creative Leap" width="96" height="96" loading="lazy" />
+      <img src="/logo-footer.webp" alt="A Creative Leap" width="138" height="74" loading="lazy" />
       <p>{site.tagline}</p>
     </div>
     <ul>
@@ -18,7 +19,9 @@ import { site } from '../data/site';
       <li><a href="/choreography">Choreography</a></li>
       <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
       <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-      {site.instagram && <li><a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>}
+      {site.instagram
+        ? <li><a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        : import.meta.env.DEV && <li><Placeholder label="Instagram" note="Jessica sending" /></li>}
     </ul>
   </div>
   <p class="legal">© 2026 A Creative Leap · {site.location}</p>

@@ -7,6 +7,7 @@ export const people = {
     '20 years shaping programming for youth and arts nonprofit organizations in Arizona',
     'BA in Theater, Arizona State University; coursework at the University of London',
   ],
+  strengths: ['Empathy', 'Strategic', 'Communication', 'Developer', 'Restorative'],
   choreoBio: [
     'With 30 years of experience, Jessica Flowers has been the creative force behind over 150 musical productions, show choir sets, and audition workshops nationwide, bringing high-energy, emotionally resonant choreography to the stage. Jessica has a unique talent for making movement accessible to non-trained dancers, ensuring everyone shines on stage.',
     "Locally, Jessica most recently choreographed the 2024 Arizona All-State Show Choir Treble Choir. She has choreographed for Horizon High School's Broadway Under the Stars ensemble for multiple years. She is currently the choreographer for the NVAA theater program at Shadow Mountain High School.",

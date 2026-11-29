@@ -1,0 +1,50 @@
+---
+import { limits } from '../lib/contact';
+import { site } from '../data/site';
+interface Props { state?: 'sent' | 'error' | 'license' }
+const { state } = Astro.props;
+---
+<div class="contact-box">
+  <div id="contact-success" tabindex="-1" hidden={state !== 'sent'}>
+    <h2>Thank you for reaching out!</h2>
+    <p>We'll get back to you within two business days.</p>
+  </div>
+  <form id="contact-form" method="post" action="/api/contact" hidden={state === 'sent'}>
+    <label for="contact-name">Name</label>
+    <input id="contact-name" name="name" required maxlength={limits.name} autocomplete="name" aria-describedby="name-error" />
+    <p class="field-error" id="name-error" hidden></p>
+
+    <label for="contact-email">Email</label>
+    <input id="contact-email" name="email" type="email" required maxlength={limits.email} autocomplete="email" aria-describedby="email-error" />
+    <p class="field-error" id="email-error" hidden></p>
+
+    <label for="contact-message">Message</label>
+    <textarea id="contact-message" name="message" required maxlength={limits.message} rows="6" aria-describedby="message-error">{state === 'license' ? "I'm interested in an organization license for…" : ''}</textarea>
+    <p class="field-error" id="message-error" hidden></p>
+
+    <div hidden aria-hidden="true">
+      <label for="contact-website">Website</label>
+      <input id="contact-website" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <p class="field-error" id="contact-failure" role="alert" hidden={state !== 'error'}>
+      Something went wrong sending your message. You can email Jessica directly at <a href={`mailto:${site.email}`}>{site.email}</a>.
+    </p>
+    <button class="btn btn-primary" type="submit">Send message</button>
+  </form>
+</div>
+<script>
+  import '../scripts/contact-form';
+</script>
+<style>
+  .contact-box { background: var(--white); border-radius: var(--radius); padding: clamp(1.2rem, 4vw, 2.15rem); box-shadow: .25rem .45rem .9rem #67457225; border: 1px solid #67457229; }
+  label { display: block; font-weight: 700; color: var(--plum); margin-block: 1rem .35rem; }
+  label:first-child { margin-top: 0; }
+  input, textarea { display: block; width: 100%; padding: .55rem .7rem; border: 1px solid var(--soft-purple); border-radius: .4rem; color: var(--charcoal); background: #fffcfe; font: inherit; }
+  textarea { resize: vertical; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--steel-blue); outline-offset: 3px; }
+  button { margin-top: 1.15rem; cursor: pointer; }
+  button:disabled { cursor: wait; opacity: .75; }
+  .field-error { color: #8d224b; margin-block: .5rem 0; }
+  [aria-invalid="true"] { border-color: #8d224b; }
+</style>

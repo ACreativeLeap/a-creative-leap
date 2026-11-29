@@ -1,5 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/about.html", "destination": "/meet-jessica", "permanent": true },
+    { "source": "/services.html", "destination": "/work-with-us", "permanent": true },
+    { "source": "/workshops-and-trainings.html", "destination": "/work-with-us", "permanent": true },
+    { "source": "/free-stuff.html", "destination": "/shop#downloads", "permanent": true },
+    { "source": "/resources.html", "destination": "/shop#downloads", "permanent": true },
+    { "source": "/connect.html", "destination": "/lets-talk", "permanent": true },
+    { "source": "/creative-caregiver-community.html", "destination": "/lets-talk", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/lets-talk", "has": [{ "type": "query", "key": "sent", "value": "1" }], "destination": "/contact-status/sent" },
+    { "source": "/lets-talk", "has": [{ "type": "query", "key": "error", "value": "1" }], "destination": "/contact-status/error" },
+    { "source": "/lets-talk", "has": [{ "type": "query", "key": "topic", "value": "license" }], "destination": "/contact-status/license" }
+  ]
 }

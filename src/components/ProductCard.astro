@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+interface Props { title: string; line1: string; image: ImageMetadata; url: string; line: 'tees' | 'downloads' }
+const { title, line1, image, url, line } = Astro.props;
+---
+<article class="product">
+  <a href={url} target="_blank" rel="noopener noreferrer">
+    <Image src={image} alt={`Preview of ${title}`} widths={[300, 500]} sizes="(max-width: 640px) 90vw, 30vw" width={500} format="webp" />
+    <div class="product-copy">
+      <h3>{title}</h3>
+      <p>{line1}</p>
+      <span class="product-link">{line === 'downloads' ? 'View on Etsy' : 'View on Printify'} <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+</article>
+<style>
+  .product { height: 100%; }
+  a { display: block; height: 100%; border: 1px solid #6745723d; background: var(--white); border-radius: var(--radius); text-decoration: none; color: var(--charcoal); }
+  img { display: block; width: 100%; aspect-ratio: 1.18; object-fit: contain; padding: .65rem; background: #f3f1ec; border-radius: var(--radius) var(--radius) 0 0; }
+  .product-copy { padding: 1rem 1.2rem 1.25rem; }
+  p { margin-block: .45rem .85rem; }
+  .product-link { text-decoration: underline; text-underline-offset: .18em; color: var(--steel-blue); font-weight: 700; }
+</style>

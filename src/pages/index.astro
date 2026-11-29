@@ -1,9 +1,124 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import PaintReveal from '../components/PaintReveal.astro';
+import TapedPhoto from '../components/TapedPhoto.astro';
+import Rings from '../components/Rings.astro';
+import Swash from '../components/Swash.astro';
+import BeliefCard from '../components/BeliefCard.astro';
+import OfferCard from '../components/OfferCard.astro';
+import LogoStrip from '../components/LogoStrip.astro';
+import Testimonials from '../components/Testimonials.astro';
+import PodcastCards from '../components/PodcastCards.astro';
+import LineArt from '../components/LineArt.astro';
+import hero from '../assets/photos/Sticky Notes Jessica.jpg';
+import workshopArt from '../assets/photos/workshop art (20250712_131220).jpg';
+import workshopSupplies from '../assets/photos/art supplies basket (20250712_092606).jpg';
+import { home } from '../data/home';
+import { site } from '../data/site';
 ---
-<Base title="A Creative Leap" description="Creative, responsive approaches to support individuals and organizations.">
+<Base title="A Creative Leap | Creative Consulting and Training" description={home.hero.subhead}>
+  <div class="hero">
+    <Section>
+      <div class="split hero-layout">
+        <div>
+          <h1><span>{home.hero.headline}<Swash color="green" side="left" /></span> <small>{home.hero.headlineAccent}</small></h1>
+          <p class="lede">{home.hero.subhead}</p>
+          <div class="actions">
+            <Button href="/work-with-us" variant="primary">Work With Us</Button>
+            <Button href="/shop" variant="secondary">Visit the Shop</Button>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-rings" data-reveal><Rings corner="tr" size="100%" /></div>
+          <div class="hero-photo">
+            <PaintReveal src={hero} alt="Jessica Flowers playfully covered in colorful sticky notes" priority kind="hero" />
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#we-believe"><span aria-hidden="true">↓</span> We Believe</a>
+    </Section>
+  </div>
+  <div class="credentials">
+    <ul>{site.credentials.map(credential => <li>{credential}</li>)}</ul>
+  </div>
+
+  <Section id="we-believe" tone="tint">
+    <h2>We Believe</h2>
+    <p class="lede">{home.believeIntro}</p>
+    <p>{home.beliefsLeadIn}</p>
+    <ul class="beliefs">{home.beliefs.map(belief => <BeliefCard {...belief} />)}</ul>
+  </Section>
+
   <Section>
-    <h1>A Creative Leap</h1>
+    <div class="offer-heading">
+      <h2>Three ways to work with us</h2>
+      <TapedPhoto src={workshopSupplies} alt="A basket of colorful art supplies for a workshop" tape="blue" tilt={4} />
+    </div>
+    <div class="offers">{home.threeWays.map(offer => <OfferCard {...offer} />)}</div>
+  </Section>
+
+  <Section tone="warm">
+    <h2>Trusted by</h2>
+    <LogoStrip />
+    <Testimonials limit={1} />
+  </Section>
+
+  <Section>
+    <h2>As Heard On</h2>
+    <PodcastCards />
+  </Section>
+
+  <Section tone="plum" torn="both">
+    <div class="split invitation">
+      <div>
+        <div class="invitation-doodle" data-reveal><LineArt name="spark" /></div>
+        <h2>{home.invitation.heading}</h2>
+        <ul>{home.invitation.prompts.map(prompt => <li>{prompt}</li>)}</ul>
+        {site.instagram && <p>{home.invitation.share} Sharing is optional.</p>}
+      </div>
+      <TapedPhoto src={workshopArt} alt="Colorful artworks made by workshop participants" tilt={3} />
+    </div>
+  </Section>
+
+  <Section tone="purple">
+    <div class="closing">
+      <div><h2>{home.closing.heading}</h2><p>{home.closing.copy}</p></div>
+      <Button href="/lets-talk" variant="primary">{home.closing.cta}</Button>
+    </div>
   </Section>
 </Base>
+
+<style>
+  .hero { background: radial-gradient(ellipse at 86% 28%, #f3e6efa3, transparent 50%), #fffdfb; }
+  .hero :global(.tone-white) { background: transparent; padding-block: clamp(2rem, 4.8vw, 4rem); }
+  .hero-layout { gap: clamp(1.5rem, 5vw, 4rem); }
+  h1 { font-size: clamp(2.85rem, 6.1vw, 5.75rem); line-height: .97; letter-spacing: -.024em; }
+  h1 span { position: relative; display: inline-block; isolation: isolate; max-width: 11ch; }
+  h1 small { display: block; max-width: 18ch; margin-top: .55em; color: var(--steel-blue); font-size: .58em; line-height: 1.04; letter-spacing: 0; }
+  .hero-art { position: relative; margin: .85rem .9rem .4rem .2rem; }
+  .hero-photo { position: relative; z-index: 1; background: #faf5e9; padding: .55rem; outline: 1px solid #821b601e; border-radius: .3rem 1.3rem .35rem .4rem; transform: rotate(2deg); box-shadow: .25rem .55rem .85rem #6745722f; }
+  .hero-photo :global(img) { aspect-ratio: 5 / 4; object-fit: cover; object-position: center 47%; border-radius: .1rem .9rem .15rem .15rem; }
+  .hero-rings { position: absolute; top: -2rem; right: -1.4rem; width: clamp(7rem, 18vw, 13rem); aspect-ratio: 1; }
+  .scroll-cue { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.6rem; font-weight: 700; }
+  .scroll-cue span { font-size: 1.25em; text-decoration: none; }
+  .credentials { background: var(--warm-gray); padding: .95rem var(--gutter); border-block: 1px solid #6745721c; }
+  .credentials ul { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: 1.75rem; row-gap: .45rem; list-style: none; padding: 0; margin: 0; text-align: center; font: 500 1rem/1.4 var(--font-eyebrow); color: var(--steel-blue); }
+  .beliefs, .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+  .beliefs { list-style: none; padding: 0; margin: 1.4rem 0 0; }
+  .offer-heading { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(4rem, 25%); gap: 1.15rem; margin-bottom: 1.3rem; }
+  .offer-heading :global(img) { aspect-ratio: 1.55; object-fit: cover; }
+  .invitation ul { margin-bottom: 0; padding-left: 1.2rem; }
+  .invitation li { padding-block: .18rem; }
+  .invitation li::marker { color: var(--light-green); }
+  .invitation-doodle :global(svg) { color: var(--light-green); }
+  .closing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+  .closing p { margin: 0; max-width: 60ch; }
+  @media (max-width: 47.99rem) {
+    h1 span { max-width: none; }
+    h1 small { max-width: 23ch; }
+    .hero .actions :global(.btn) { padding-inline: .95rem; }
+  }
+  @media (min-width: 65rem) { .beliefs { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+</style>

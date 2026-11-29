@@ -1,0 +1,19 @@
+---
+interface Props { title: string; copy: string; cta: string; href: string; tone: string }
+const { title, copy, cta, href, tone } = Astro.props;
+---
+<article class:list={['offer', tone]}>
+  <h3>{title}</h3>
+  <p>{copy}</p>
+  <a href={href}>{cta} <span aria-hidden="true">→</span></a>
+</article>
+<style>
+  .offer { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.2rem, 3vw, 2rem); border-radius: var(--radius); background: var(--offer-color); color: var(--white); }
+  .plum { --offer-color: var(--plum); }
+  .blue { --offer-color: var(--steel-blue); }
+  .green { --offer-color: var(--light-green); color: var(--charcoal); }
+  h3 { color: inherit; font: 400 clamp(1.8rem, 3vw, 2.3rem)/1.03 var(--font-title); }
+  p { margin-top: .45rem; }
+  a { color: inherit; font-weight: 700; margin-top: auto; }
+  a:focus-visible { outline-color: currentColor; }
+</style>

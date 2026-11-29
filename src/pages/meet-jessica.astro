@@ -1,9 +1,46 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import TapedPhoto from '../components/TapedPhoto.astro';
+import PodcastCards from '../components/PodcastCards.astro';
+import headshot from '../assets/photos/Jessica Flowers Headshot.jpg';
+import keynote from '../assets/photos/Free Arts keynote speech.jpg';
+import { people } from '../data/people';
 ---
-<Base title="Meet Jessica | A Creative Leap" description="Creative, responsive approaches to support individuals and organizations.">
+<Base title="Meet Jessica | A Creative Leap" description="Meet Jessica Flowers, founder and Lead Collaborator of A Creative Leap.">
+  <Section tone="warm">
+    <div class="split">
+      <div>
+        <h1>Meet Jessica</h1>
+        <p class="lede">{people.bio}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/resume/jessica-flowers-resume.pdf" download>Download my resume <span aria-hidden="true">↓</span></a>
+          <Button href="/choreography" variant="secondary">I also dance</Button>
+        </div>
+      </div>
+      <div class="headshot"><TapedPhoto src={headshot} alt="Jessica Flowers" tilt={3} tape="plum" /></div>
+    </div>
+  </Section>
   <Section>
-    <h1>Meet Jessica</h1>
+    <div class="split">
+      <div>
+        <h2>Experience and strengths</h2>
+        <ul>{people.highlights.map(item => <li>{item}</li>)}</ul>
+        <p><strong>Gallup strengths</strong><br />{people.strengths.join(' · ')}</p>
+        <a href="/work-with-us">Explore selected projects</a>
+      </div>
+      <TapedPhoto src={keynote} alt="Jessica Flowers speaking at a Free Arts keynote" tape="blue" />
+    </div>
+  </Section>
+  <Section tone="tint">
+    <h2>Podcasts &amp; Press</h2>
+    <PodcastCards />
   </Section>
 </Base>
+<style>
+  .headshot { width: min(100%, 25rem); margin-inline: auto; }
+  .headshot :global(img) { aspect-ratio: 1; object-fit: cover; object-position: center 36%; }
+  ul { padding-left: 1.3rem; }
+  li { margin-bottom: .4rem; }
+</style>

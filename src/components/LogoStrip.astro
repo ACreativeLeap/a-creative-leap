@@ -1,0 +1,11 @@
+---
+import { proof } from '../data/proof';
+---
+<ul class="collaborators" aria-label="Collaborating organizations">
+  {proof.collaborators.map(({ name, logo }) => <li>{logo ? <img src={logo} alt={name} width="160" height="54" loading="lazy" /> : name}</li>)}
+</ul>
+<style>
+  .collaborators { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .5rem 1rem; list-style: none; margin: 1.25rem 0 0; padding: 0; }
+  li { display: grid; place-items: center; min-height: 4.5rem; text-align: center; font: 500 1rem/1.3 var(--font-eyebrow); }
+  img { width: auto; max-width: 8rem; height: auto; max-height: 2.8rem; object-fit: contain; filter: grayscale(1); }
+</style>

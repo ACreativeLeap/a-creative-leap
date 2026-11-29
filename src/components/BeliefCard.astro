@@ -1,0 +1,16 @@
+---
+import LineArt from './LineArt.astro';
+interface Props { name: string; definition: string; icon: string }
+const { name, definition, icon } = Astro.props;
+const iconNames = { heart: 'heart', hands: 'hands', circle: 'people', sprout: 'leap', spark: 'spark' } as const;
+---
+<li class="belief">
+  <div data-reveal><LineArt name={iconNames[icon as keyof typeof iconNames]} onGreen /></div>
+  <h3>{name}</h3>
+  <p>{definition}</p>
+</li>
+<style>
+  .belief { background: #fffdfb; padding: 1.25rem; border-radius: 1.05rem; border: 1px solid #821b6018; }
+  h3 { margin-top: .9rem; }
+  p { margin: 0; }
+</style>

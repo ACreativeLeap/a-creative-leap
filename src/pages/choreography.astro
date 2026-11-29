@@ -1,9 +1,53 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
+import TapedPhoto from '../components/TapedPhoto.astro';
+import Placeholder from '../components/Placeholder.astro';
+import painting from '../assets/photos/color of dance.jpg';
+import { people } from '../data/people';
+const photos = import.meta.glob<ImageMetadata>('../assets/photos/*', { import: 'default', eager: true });
+
+function getEmbed(source: string) {
+  try {
+    const url = new URL(source);
+    if (['youtu.be', 'www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com'].includes(url.hostname)) {
+      const id = url.searchParams.get('v') ?? url.pathname.split('/').filter(Boolean).at(-1);
+      if (id && /^[\w-]{11}$/.test(id)) return `https://www.youtube-nocookie.com/embed/${id}?cc_load_policy=1`;
+    }
+    if (['vimeo.com', 'player.vimeo.com'].includes(url.hostname)) {
+      const id = url.pathname.split('/').filter(Boolean).at(-1);
+      if (id && /^\d+$/.test(id)) return `https://player.vimeo.com/video/${id}`;
+    }
+  } catch {}
+}
+const reel = getEmbed(people.reelUrl);
+const gallery = people.gallery.map(file => ({ photo: photos[`../assets/photos/${file}`], alt: file.replace(/\.[^.]+$/, '') })).filter(item => item.photo);
 ---
-<Base title="Choreography | A Creative Leap" description="Creative, responsive approaches to support individuals and organizations.">
-  <Section>
-    <h1>Choreography</h1>
+<Base title="Choreography | A Creative Leap" description="Jessica Flowers brings accessible, emotionally resonant choreography to musical productions, show choir sets, and workshops.">
+  <Section tone="warm">
+    <div class="split">
+      <div>
+        <h1>Choreography</h1>
+        {people.choreoBio.split('\n\n').map(paragraph => <p>{paragraph}</p>)}
+        <p>Interested in choreography for your production or event? <a href="/lets-talk">Let's talk.</a></p>
+      </div>
+      <div>
+        {reel
+          ? <iframe src={reel} title="Jessica Flowers choreography reel" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          : <Placeholder label="Choreography reel" note="Jessica sending" />}
+        {!gallery.length && <>
+          <TapedPhoto src={painting} alt="Color of Dance, Jessica Flowers's painting of a dancer in motion" tilt={3} tape="purple" />
+          <Placeholder label="Choreography photos" note="Jessica sending" />
+        </>}
+      </div>
+    </div>
   </Section>
+  {gallery.length > 0 && <Section>
+    <h2>Gallery</h2>
+    <div class="gallery">{gallery.map(item => <TapedPhoto src={item.photo} alt={item.alt} />)}</div>
+  </Section>}
 </Base>
+<style>
+  iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+</style>

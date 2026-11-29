@@ -1,0 +1,13 @@
+---
+interface Props { color: 'plum' | 'blue' | 'green'; side: 'left' | 'right' }
+const { color, side } = Astro.props;
+---
+<svg class:list={['swash', color, side]} viewBox="0 0 360 35" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d="M2 15 35 10 112 7 216 3 313 4 357 9l-36 4 37 2-15 5 12 4-45 1-64 5-109 1-78 3L3 29l20-5-22-2 29-4Z" />
+  <path d="m13 31 38 1-31 3Zm302-28 31-3 10 3Z" />
+</svg>
+<style>
+  .swash { position: absolute; z-index: -1; bottom: 0; width: 100%; height: .3em; }
+  .left { left: 0; } .right { right: 0; transform: scaleX(-1); }
+  .plum { fill: var(--plum); } .blue { fill: var(--steel-blue); } .green { fill: var(--light-green); }
+</style>
