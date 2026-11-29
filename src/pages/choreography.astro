@@ -6,7 +6,7 @@ import TapedPhoto from '../components/TapedPhoto.astro';
 import Placeholder from '../components/Placeholder.astro';
 import painting from '../assets/photos/color of dance.jpg';
 import { people } from '../data/people';
-const photos = import.meta.glob<ImageMetadata>('../assets/photos/*', { import: 'default', eager: true });
+const photos = import.meta.glob<ImageMetadata>('../assets/photos/**/*', { import: 'default', eager: true });
 
 function getEmbed(source: string) {
   try {
@@ -22,7 +22,7 @@ function getEmbed(source: string) {
   } catch {}
 }
 const reel = getEmbed(people.reelUrl);
-const gallery = people.gallery.map(file => ({ photo: photos[`../assets/photos/${file}`], alt: file.replace(/\.[^.]+$/, '') })).filter(item => item.photo);
+const gallery = people.gallery.map(({ file, alt }) => ({ photo: photos[`../assets/photos/${file}`], alt })).filter(item => item.photo);
 ---
 <Base title="Choreography | A Creative Leap" description="Jessica Flowers brings accessible, emotionally resonant choreography to musical productions, show choir sets, and workshops.">
   <Section tone="warm">

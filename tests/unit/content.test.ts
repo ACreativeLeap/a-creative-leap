@@ -14,7 +14,7 @@ describe('isPresent', () => {
 
 describe('data', () => {
   it('lists missing optional sections', () => {
-    expect(missingSections()).toEqual(['Testimonials', 'Choreography reel', 'Choreography photos', 'Instagram']);
+    expect(missingSections()).toEqual(['Testimonials', 'Choreography reel', 'Instagram']);
   });
   it('has the five beliefs', () => {
     expect(home.beliefs.map((b) => b.name)).toEqual(['Trauma Informed', 'Collaborative', 'Inclusive', 'Strengths Based', 'Fun']);
