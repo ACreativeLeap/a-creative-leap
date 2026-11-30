@@ -1,5 +1,5 @@
-import { limits, type ContactFields } from './contact';
-import { site } from '../data/site';
+import { limits, type ContactFields } from './contact.js';
+import { site } from '../data/site.js';
 
 function escape(value: string) {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');

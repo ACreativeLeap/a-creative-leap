@@ -7,3 +7,6 @@ test-results/
 playwright-report/
 .superpowers/
 .claude/hillclimb/*/v*/
+
+.vercel
+.env*

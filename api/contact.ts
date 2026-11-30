@@ -1,6 +1,6 @@
 import { Resend } from 'resend';
-import { buildEmail, validateContact } from '../src/lib/contact';
-import { retryContact } from '../src/lib/contact-retry';
+import { buildEmail, validateContact } from '../src/lib/contact.js';
+import { retryContact } from '../src/lib/contact-retry.js';
 
 type Send = (message: ReturnType<typeof buildEmail>) => Promise<unknown>;
 

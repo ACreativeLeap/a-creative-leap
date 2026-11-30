@@ -9,7 +9,7 @@ const { state } = Astro.props;
     <p class="sent-mark" aria-hidden="true">✓</p>
     <h2>Thank you for reaching out!</h2>
     <p class="sent-copy">Your message is on its way to Jessica. Expect a reply within two business days.</p>
-    <p class="next">While you wait: <a href="/work-with-us">see our work</a> or <a href="/meet-jessica">meet Jessica</a>. <a href="/lets-talk">Send another message</a></p>
+    <p class="next">While you wait: <a href="/work-with-us">see our work</a> or <a href="/meet-jessica">meet Jessica</a>.<br /><a href="/lets-talk">Send another message</a></p>
   </div>
   <form id="contact-form" method="post" action="/api/contact" hidden={state === 'sent'}>
     <p class="required-note">All fields are required.</p>
